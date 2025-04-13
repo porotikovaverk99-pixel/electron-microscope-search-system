@@ -1,0 +1,233 @@
+:root {
+            --calendar-width: 238px;
+            --header-text-color: #A3A3A3;
+            --days-background-color: #F5FAFF;
+            --days-hover-background-color: #FFE681;
+            --days-text-color: #373741;
+            --blank-text-color: #A3A3A3;
+            --blank-day-background-color: #F5FAFF;
+            --weekdays-background-color: #F5FAFF;
+            --weekdays-usual-text-color: black;
+            --day-active-background-color: #FFE681;
+            --filterDay-selected-bg-color: #F0E68C;
+            --today-text-color: #000000;
+            --today-background-color: #FFE681;
+            --body-background-color: transparent;
+            --arrow-padding-top: 30%;
+            --days-border-radius: 100%;
+            --days-text-size: 11px;
+        }
+
+        body{
+            background-color: var(--body-background-color);
+            margin: 0px;
+        }
+
+        .blank,
+        .day {
+            position: relative;
+            width: calc(var(--calendar-width) / 9);
+            height: calc(var(--calendar-width) / 9);
+            line-height: calc(var(--calendar-width) / 9);
+            margin-left: 6px;
+            float: left;
+            overflow: hidden;
+            text-align: center;
+            font-size: var(--days-text-size);
+            user-select: none;
+            cursor: pointer;
+            border-radius: var(--days-border-radius);
+            font-family: sans-serif;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+        }
+
+        .day {
+            background-color: var(--days-background-color);
+            color: var(--days-text-color);
+            transition: background-color .4s ease;
+        }
+
+        .blank {
+            color: var(--blank-text-color);
+        }
+
+        .day:hover {
+            background-color: #FFF;
+        }
+
+        .day.selected {
+            background-color: var(--day-active-background-color);
+            color: var(--weekdays-usual-text-color);
+            src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+        }
+
+        .day.filteredDay {
+            background-color: var(--filterDay-selected-bg-color);
+        }
+
+        .day.selected.filteredDay {
+            background-color: var(--day-active-background-color);
+            color: var(--weekdays-usual-text-color);
+            font-weight: bold;
+        }
+
+
+        .today{
+            color: var(--today-text-color);
+            background-color: var(--today-background-color);
+            border-radius: var(--days-border-radius);
+        }
+
+        .weekname {
+            display:inline-block;
+            width: calc(var(--calendar-width) / 9);
+            margin-left: 6px;
+            height: calc(var(--calendar-width) / 9);
+            line-height: calc(var(--calendar-width) / 8);
+            vertical-align:top;
+            user-select: none;
+            background-color: var(--weekdays-background-color);
+            overflow: hidden;
+            text-align: center;
+            user-select: none;
+            font-size: 11px;
+            src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+        }
+
+        .holiday {
+
+        }
+
+        .calendar-container{
+
+            width: var(--calendar-width);
+            font-family: 'Lato', sans-serif;
+            margin-bottom: 5px;
+        }
+
+
+        .calendar-content,
+        .calendar-weekdays,
+        .calendar-header{
+            position: relative;
+            width: var(--calendar-width);
+            overflow: hidden;
+            float: left;
+            z-index: 10;
+        }
+
+        .calendar-content{
+            -webkit-border-radius: 0px 0px 12px 12px;
+            -moz-border-radius: 0px 0px 12px 12px;
+            border-radius: 0px 0px 12px 12px;
+        }
+
+        .blank{
+            background-color: var(--blank-day-background-color);
+        }
+        .calendar-header,
+        .today{
+            zoom: 1;
+            filter: alpha(opacity=70);
+            background-color: #F5FAFF;
+        }
+
+
+        .calendar-header{
+            width: var(--calendar-width);
+            height: calc(var(--calendar-width) / 14);
+            padding: calc(var(--calendar-width) * 0.025) 0;
+            text-align: left;
+            background-color: #F5FAFF;
+            border-radius: 12px 12px 0px 0px;
+            font-family: sans-serif;
+        }
+
+        .icon-chevron-left,
+        .icon-chevron-right {
+            position: absolute;
+            top: 15px;
+            width: 10px;
+            height: 10px;
+            color: #A3A3A3;
+            float: left;
+            border-radius: 50%;
+            line-height: calc(var(--calendar-width) / 7);
+            cursor: pointer;
+        }
+
+        .icon-chevron-right {
+            right: 0px;
+        }
+
+        .icon-chevron-left {
+            left: 163px;
+        }
+
+        .period-name{
+            font-size: 14px;
+            color: var(--header-text-color);
+            font-family: sans-serif;
+            font-weight: 200;
+            margin-left: 2px;
+            margin-top: 1px;
+        }
+
+        .subpoint-page-curr .subpoint-name{
+        	color: #373741;
+            font-family: Onest Medium;
+        }
+
+
+
+        .icon-chevron-right:hover, .icon-chevron-right:focus,
+        .icon-chevron-right:hover:before, .icon-chevron-right:hover:after,
+        .icon-chevron-right:focus:before, .icon-chevron-right:focus:after {
+            border: solid #373741;
+			border-width: 0 2px 2px 0;
+        }
+
+
+
+        .icon-chevron-left {
+        	left: 192px;
+            top: 3px;
+            transform: rotate(135deg);
+    		-webkit-transform: rotate(135deg);display: block;
+    		border: solid #A3A3A3;
+  			border-width: 0 2px 2px 0;
+        	border-radius: 5px 1px 1px 1px;
+        	margin: 4px 4px 4px 8px;
+        	width: 7px;
+        	height: 7px;
+        	margin-top: 7px;
+        }
+
+        .icon-chevron-right {
+        	left: 211px;
+            top: 3px;
+            transform: rotate(-45deg);
+    		-webkit-transform: rotate(-45deg);display: block;
+    		border: solid #A3A3A3;
+  			border-width: 0 2px 2px 0;
+        	border-radius: 5px 1px 1px 1px;
+        	margin: 4px 4px 4px 8px;
+        	width: 7px;
+        	height: 7px;
+        	margin-top: 7px;
+        }
+
+
+
+        .icon-chevron-left:hover, .icon-chevron-left:focus,
+        .icon-chevron-left:hover:before, .icon-chevron-left:hover:after,
+        .icon-chevron-left:focus:before, .icon-chevron-left:focus:after {
+        	border: solid #373741;
+			border-width: 0 2px 2px 0;
+        }

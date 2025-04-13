@@ -1,0 +1,25 @@
+.tabs_block {
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 40px;
+}
+
+.tab {
+    background-color: #fff;
+    color: #A6A8A9;
+    font-size: 14px;
+    font-family: sans-serif;
+    src: local("Onest Regular"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
+    border: none;
+}
+
+.active {
+    color: #307EC0;
+    font-size: 15px;
+    font-family: sans-serif;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+}

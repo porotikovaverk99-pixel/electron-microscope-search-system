@@ -1,0 +1,21 @@
+.top_panel {
+    display: flex;
+    height: 35px;
+    background-color: #fff;
+    border-bottom: 1px solid #E3EEFB;
+    padding: 12px 28px 12px 28px;
+}
+
+.logo {
+    width: 40px;
+    height: 35px;
+}
+
+.enter {
+    margin-right: 0;
+    margin-left: auto;
+    border-radius: 30px;
+    width: 80px;
+    background-color: #BEF2BE;
+    border: none;
+}

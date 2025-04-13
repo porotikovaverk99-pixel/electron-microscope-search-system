@@ -1,0 +1,30 @@
+.buttons_block {
+    display: flex;
+    flex-direction: column;
+}
+
+.button {
+    color: #373741;
+    font-size: 14px;
+    height: 40px;
+    font-family: sans-serif;
+    src: local("Onest Regular"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
+    border: none;
+    background-color: #F5FAFF;
+    text-align: left;
+    border-radius: 9px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.active {
+    color: #373741;
+    font-size: 15px;
+    font-family: sans-serif;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+    background-color: #FFE681;
+}

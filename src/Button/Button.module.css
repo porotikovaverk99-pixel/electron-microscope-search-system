@@ -1,0 +1,19 @@
+.button {
+    width: 180px;
+    height: 35px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.blue {
+    background-color: #018ED7;
+    color: #fff;
+}
+
+.white {
+    border: 1px solid #E7E7E7;
+    color: #373741;
+    background-color: #fff;
+}

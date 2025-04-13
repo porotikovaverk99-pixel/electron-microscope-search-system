@@ -1,0 +1,11 @@
+.header {
+    font-size: 18px;
+    font-family: sans-serif;
+    color: #373741;
+    src: local("Onest Bold"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestBold1602-hint.ttf") format("ttf");
+    margin: 0px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}

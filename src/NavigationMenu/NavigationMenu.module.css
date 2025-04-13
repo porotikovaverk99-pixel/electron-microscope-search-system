@@ -1,0 +1,24 @@
+.common_block {
+  background-color: #F5FAFF;
+  width: 230px;
+  height: 100vh;
+  margin: 0px;
+  padding-left: 24px;
+  padding-right: 24px;
+  border: 1px solid #E2F1FF;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  alignItems: center;
+}
+
+/* Добавьте эти стили к Calendar и NavigationButtons (или к их оберткам): */
+.common_block > * {  /*  Применяем стили ко всем прямым потомкам .common_block */
+  flex-shrink: 0;  /* Предотвращаем сжатие элементов */
+  /* flex-grow: 1;  Раскомментируйте, если хотите, чтобы элементы занимали все доступное пространство по высоте */
+}
+
+.calendar {
+    margin-left: 0px;
+    margin-bottom: 20px;
+}

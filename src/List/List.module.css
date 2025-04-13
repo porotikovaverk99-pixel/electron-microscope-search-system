@@ -1,0 +1,87 @@
+.container {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate; /* Для работы border-radius */
+  border-spacing: 0;
+  border: 1px solid #E6E6E6;
+  border-radius: 9px;
+  overflow: hidden; /* Чтобы border-radius применялся к таблице */
+  font-size: 14px;
+  background-color: white;
+}
+
+.table th {
+  background-color: #F8FCFF;
+  font-size: 12px;
+    font-family: sans-serif;
+    color: #7F7E7F;
+    font-weight: 300;
+    src: local("Onest Thin"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestThin1602-hint.ttf") format("ttf");
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #E6E6E6;
+}
+
+.table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #E6E6E6;
+  color: #373741;
+}
+
+.table tr:last-child td {
+  border-bottom: none; /* Убираем линию у последней строки */
+}
+
+.clickableRow:hover {
+  background-color: #F8FCFF;
+  cursor: pointer;
+}
+
+.loading,
+.empty {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  border: 1px solid #E6E6E6;
+  border-radius: 9px;
+  background-color: white;
+}
+
+.error {
+  padding: 20px;
+  text-align: center;
+  color: #d32f2f;
+  border: 1px solid #E6E6E6;
+  border-radius: 9px;
+  background-color: white;
+}
+
+.counter {
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.contextMenu {
+  background-color: white;
+  border: 1px solid #E6E6E6;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+}
+
+.contextMenuItem {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.contextMenuItem:hover {
+  background-color: #F8FCFF;
+  color: #c62828;
+}

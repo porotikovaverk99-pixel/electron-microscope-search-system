@@ -1,0 +1,30 @@
+.inputs_block {
+    margin-bottom: 30px;
+}
+
+.right_block {
+    width: 50%;
+}
+
+
+.header_block {
+  display: flex;
+  align-items: center; /* Выравнивание по вертикали */
+}
+
+.arrow {
+  display: inline-block;
+  width: 9px;          /* Ширина стрелки */
+  height: 9px;         /* Высота стрелки */
+  border-top: 2px solid black;
+  border-left: 2px solid black;
+  transform: rotate(-45deg);
+  margin-right: 6px;        /* Отступ справа от стрелки */
+  /* Добавляем отступ вниз, чтобы приподнять стрелку */
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.common_block {
+    display: flex;
+}

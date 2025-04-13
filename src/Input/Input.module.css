@@ -1,0 +1,58 @@
+.content_block {
+    margin-bottom: 2px;
+    width: 100%;
+}
+
+.header {
+    font-size: 12px;
+    color: #7F7E7F;
+    font-family: sans-serif;
+    src: local("Onest Regular"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
+    margin-bottom: 4px;
+    margin-top: 0px;
+}
+
+.div_content {
+    border: 1px solid #EDEDED;
+    border-radius: 3px;
+    height: 30px;
+    padding-left: 4px;
+    padding-right: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+}
+
+.error {
+    color: #DD3F4E;
+    visibility: hidden;
+    font-size: 12px;
+    font-family: sans-serif;
+    src: local("Onest Regular"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
+
+}
+
+.div_content_error {
+    border-color: #DD3F4E;
+}
+
+.error_visible {
+    visibility: visible
+}
+
+.content {
+    font-size: 14px;
+    font-family: sans-serif;
+    color: #373741;
+    margin: 10px 8px 10px 8px;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf")
+}

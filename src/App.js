@@ -1,23 +1,32 @@
-import logo from './logo.svg';
+// App.jsx
+import React, { useState, useEffect } from "react";
 import './App.css';
+import TopPanel from './TopPanel/TopPanel.jsx';
+import NavigationMenu from './NavigationMenu/NavigationMenu.jsx';
+import PicturesList from './PicturesList/PicturesList.jsx';
+import EmployeesList from './EmployeesList/EmployeesList.jsx';
+import Employees from './UsersList/UsersList.jsx';
+import { api } from './api';
 
 function App() {
+
+  const [button, setButton] = useState("Снимки");
+
+  var arr = ["Снимки", "Образцы", "Отчёты", "Лаборатории", "Сотрудники"];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={"common_block"}>
+        <div className={"left_block"}>
+      <NavigationMenu  data={arr}
+        onChange={(content) => setButton(content)}
+        button={button}/>
+       </div>
+
+      <div className={"right_block"}>
+        {button === "Снимки" && <PicturesList />}
+        {button === "Сотрудники" && <EmployeesList />}
+      </div>
+
     </div>
   );
 }

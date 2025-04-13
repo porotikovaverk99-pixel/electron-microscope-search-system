@@ -1,0 +1,60 @@
+.filters_block {
+    background-color: #F8FCFF;
+    padding: 24px;
+}
+
+.content {
+    width: 100%;
+}
+
+.top_block{
+    display: flex;
+}
+
+.open_close_btn {
+    height: 24px;
+    width: 85px;
+    margin-left: auto;
+    margin-right: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    background-color: #fff;
+    border: 1px solid #E7E7E7;
+    cursor: pointer;
+}
+
+.filters {
+    display: flex;
+    width: 100%;
+}
+
+.number {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;       /* Выравниваем по вертикали */
+
+}
+
+.number_block{
+    width: 30px;
+    background-color: #FFE681;
+    border-radius: 360px;
+    text-align: center;
+    margin-left: 8px;
+    align-items: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+    height: 20px;
+}
+
+.inputWrapper {
+  margin-right: 10px; /* Добавляем отступ справа */
+  flex-grow: 1; /*  Растягиваем inputWrapper, чтобы заполнить доступное пространство */
+}
+
+/* Убираем отступ у последнего элемента, чтобы не было лишнего пространства справа */
+.inputWrapper:last-child {
+  margin-right: 0;
+}
