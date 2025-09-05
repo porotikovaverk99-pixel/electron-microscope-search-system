@@ -1,50 +1,89 @@
-.container {
-  margin: 20px 0;
-  overflow-x: auto;
+/* Общие стили для контейнера */
+.wrapper {
+  /*border: 1px solid #ccc; /* Убрана рамка */
 }
 
+/* Стили для хедера */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0px;
+}
+
+/* Стили для счетчика элементов */
+.counter {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  font-size: 0.8em;
+  color: #777;
+}
+
+/* Стили для контейнера таблицы */
+.tableContainer {
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: auto; /* ✅ Горизонтальный скролл */
+  max-width: 100%; /* ✅ Не больше родителя */
+  border-radius: 9px;
+  border: 1px solid #E6E6E6;
+  background-color: white;
+  position: relative;
+
+  /* ✅ Ключевое: ограничение ширины и обрезание */
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* Стили для таблицы */
 .table {
   width: 100%;
-  border-collapse: separate; /* Для работы border-radius */
+  border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid #E6E6E6;
-  border-radius: 9px;
-  overflow: hidden; /* Чтобы border-radius применялся к таблице */
   font-size: 14px;
-  background-color: white;
+  display: table;
+  /* Убраны: border, border-radius, overflow, background-color */
+  /* Теперь они у .tableContainer */
 }
 
+/* Стили для заголовков таблицы */
 .table th {
-  background-color: #F8FCFF;
+  position: sticky;
+  top: 0;
+  background-color: #ECFAFF;
   font-size: 12px;
-    font-family: sans-serif;
-    color: #7F7E7F;
-    font-weight: 300;
-    src: local("Onest Thin"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestThin1602-hint.ttf") format("ttf");
+  font-family: sans-serif;
+  color: #7F7E7F;
+  font-weight: 300;
   padding: 12px 15px;
   text-align: left;
-  border-bottom: 1px solid #E6E6E6;
+  z-index: 2; /* ✅ Поднимаем ещё выше */
+  box-shadow: 0 1px 0 #E6E6E6; /* Опционально: чёткая граница */
 }
 
+/* Стили для ячеек таблицы */
 .table td {
   padding: 12px 15px;
   text-align: left;
-  border-bottom: 1px solid #E6E6E6;
+  border-bottom: 1px solid #E6E6E6 !important;
   color: #373741;
 }
 
-.table tr:last-child td {
-  border-bottom: none; /* Убираем линию у последней строки */
+/* Убираем линию у последней строки таблицы */
+/* Примечание: Это может конфликтовать с липким заголовком, если скролл очень короткий */
+.table tbody tr:last-child td {
+  border-bottom: none;
 }
 
+/* Стили для выделения строки при наведении (если нужно) */
 .clickableRow:hover {
   background-color: #F8FCFF;
   cursor: pointer;
 }
 
-.loading,
+/* Стили для сообщений о загрузке и отсутствии данных ВНЕ таблицы */
+/* Эти стили используются, когда данных нет совсем и нет загрузки */
 .empty {
   padding: 20px;
   text-align: center;
@@ -52,8 +91,10 @@
   border: 1px solid #E6E6E6;
   border-radius: 9px;
   background-color: white;
+  margin-top: 10px; /* Добавлен отступ сверху */
 }
 
+/* Стили для сообщения об ошибках ВНЕ таблицы */
 .error {
   padding: 20px;
   text-align: center;
@@ -61,27 +102,217 @@
   border: 1px solid #E6E6E6;
   border-radius: 9px;
   background-color: white;
+  margin-top: 10px; /* Добавлен отступ сверху */
 }
 
-.counter {
-    margin-top: 12px;
-    margin-bottom: 12px;
+
+/* Стили для сообщения о загрузке ВНУТРИ таблицы */
+.loadingRow td {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+  /* Убираем border-bottom для этой строки */
+  border-bottom: none;
 }
 
+/* Стили для оверлея загрузки внутри таблицы */
+.loadingOverlayRow td {
+    position: absolute; /* ДОБАВЛЕНО: Позиционируем абсолютно относительно .tableContainer */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.7); /* Полупрозрачный белый фон */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    color: #333;
+    z-index: 10; /* ДОБАВЛЕНО: Убедитесь, что он поверх содержимого таблицы */
+    /* Убираем стили ячейки для этого оверлея */
+    padding: 0;
+    border: none;
+}
+
+
+/* Стили для контекстного меню (если используется) */
 .contextMenu {
   background-color: white;
   border: 1px solid #E6E6E6;
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   min-width: 120px;
+  position: absolute; /* Пример позиционирования, если меню должно быть абсолютным */
+  z-index: 20; /* Выше, чем оверлей загрузки */
 }
 
+/* Стили для пунктов контекстного меню */
 .contextMenuItem {
   padding: 8px 12px;
   cursor: pointer;
 }
 
+/* Стили для выделения пункта контекстного меню при наведении */
 .contextMenuItem:hover {
-  background-color: #F8FCFF;
+  background-color: #AFEBFF;
   color: #c62828;
 }
+
+/* Стили для строки таблицы при наведении */
+.row {
+  transition: background-color 0.2s ease; /* Плавное изменение цвета */
+}
+
+.row:hover {
+  background-color: #DFF9FF;
+  cursor: pointer; /* Изменение курсора */
+}
+
+/* Стили для контейнера кнопок пагинации */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  padding: 10px;
+  flex-wrap: wrap; /* ДОБАВЛЕНО: Позволяет кнопкам переноситься на новую строку на маленьких экранах */
+}
+
+/* Стили для кнопок пагинации */
+.pagination button {
+  background-color: #F5FAFF;
+  border: 1px solid #E6E6E6;
+  color: #333;
+  padding: 8px 12px;
+  margin: 0 5px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.pagination button:hover {
+  background-color: #ddd;
+}
+
+/* Стили для отключенных кнопок пагинации */
+
+.pagination button:disabled {
+  background-color: #eee;
+  cursor: not-allowed;
+  color: #333;
+  border-color: #ddd;
+}
+
+/* Стили для активной кнопки страницы */
+.activePageButton {
+    font-weight: bold;
+    background-color: #00ADE7 !important; /* Пример цвета */
+    color: white !important;
+    border-color: #018ED7 !important;
+}
+
+
+/* Стили для многоточия в пагинации */
+.pagination span {
+    margin: 0 5px;
+    padding: 8px 0; /* Выравнивание с кнопками */
+}
+
+/* src/List/List.module.css */
+
+/* Общие стили */
+.wrapper {
+  /* ... остальные стили ... */
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0px;
+}
+
+.counter {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  font-size: 0.8em;
+  color: #777;
+}
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-width: 100%;
+  border-radius: 9px;
+  border: 1px solid #E6E6E6;
+  background-color: white;
+  position: relative;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  display: table;
+}
+
+/* Заголовок таблицы */
+.tableHeader th {
+  position: sticky;
+  top: 0;
+  font-size: 12px;
+  font-family: sans-serif;
+  color: #7F7E7F;
+  font-weight: 300;
+  padding: 12px 15px;
+  text-align: left;
+  z-index: 2;
+  box-shadow: 0 1px 0 #E6E6E6;
+  white-space: nowrap;
+}
+
+/* Стили для type 4 */
+.type4 .tableHeader th {
+  background-color: #ECFAFF; /* Светло-голубой */
+}
+
+.type4 .clickableRow:hover {
+  background-color: #DFF9FF;
+}
+
+/* Стили для type 5 */
+.type5 .tableHeader th {
+  background-color: #EAFFF2;
+}
+
+.type5 .clickableRow:hover {
+  background-color: #DFFFEB;
+}
+
+/* Стили для type 6 */
+.type6 .tableHeader th {
+  background-color: #FFFCE6; /* Светло-розовый */
+}
+
+.type6 .clickableRow:hover {
+  background-color: #FFF7D6;
+}
+
+/* Ячейки */
+.tableBody td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #E6E6E6;
+  color: #373741;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.clickableRow:hover {
+  cursor: pointer;
+}
+
+/* ... остальные стили (empty, error, loading, pagination) ... */
+

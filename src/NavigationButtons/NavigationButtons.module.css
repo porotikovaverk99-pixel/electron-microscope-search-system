@@ -12,11 +12,47 @@
        /* Если не получилось, загрузит woff2 */
        url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
     border: none;
-    background-color: #F5FAFF;
+    background-color: #DFF6FF;
     text-align: left;
     border-radius: 9px;
     padding-left: 8px;
     padding-right: 8px;
+    width: 100%;
+}
+
+.button:hover {
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.subpoints {
+    display: flex;
+  flex-direction: column;
+  border-radius: 0px 0px 9px 9px;
+    border: 1px solid #E5E5E5;
+    background-color: #fff;
+    padding: 0px;
+    margin: 0px;
+}
+
+.submenu {
+
+}
+
+.subpoint {
+    border: none;
+    background-color: #fff;
+    text-align: left;
+    height: 15px;
+    padding-left: 10px;
+    cursor: pointer;
+    color: #7F7E7F;
+    margin-top: 7px;
+    font-size: 15px;
+}
+
+.act {
+    color: #373741;
 }
 
 .active {
@@ -26,5 +62,48 @@
     src: local("Onest Medium"),
        /* Если не получилось, загрузит woff2 */
        url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+    background-color: #AFEBFF;
+}
+
+.hidden {
+    display: none;
+}
+
+.border {
+    color: #373741;
+    font-size: 14px;
+    height: 40px;
+    font-family: sans-serif;
+    src: local("Onest Regular"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
+    border: none;
+    background-color: #F5FAFF;
+    text-align: left;
+    border-radius: 9px;
+    padding-left: 8px;
+    padding-right: 8px;
+    width: 100%;
+    border: 1px solid #E5E5E5;
+    background-color: #fff;
+    border-bottom: none;
+    border-radius: 9px 9px 0px 0px;
+}
+
+.sub_active {
     background-color: #FFE681;
+}
+
+.type6 .button {
+  background-color: #FFF9D3;
+}
+
+
+.type6 .button:hover {
+  background-color: #fff;
+}
+
+/* Активная кнопка — для type6 */
+.type6 .active {
+  background-color: #FFECA0 !important; /* ✅ !important — чтобы перебить предыдущее правило */
 }

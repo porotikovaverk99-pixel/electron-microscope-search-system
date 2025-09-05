@@ -1,0 +1,252 @@
+/* src/NewReport/PreviewModal.module.css */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1200;
+  overflow-y: auto;
+}
+
+.modal {
+  background: white;
+  width: 95%;
+  max-width: 1000px;
+  max-height: 90vh;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+.doc {
+  font-family: "Times New Roman", Times, serif;
+  padding: 20px;
+  line-height: 1.4;
+  color: #000;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 18pt;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.subtitle {
+  font-size: 14pt;
+  text-align: center;
+  margin: 10px 0 20px;
+}
+
+.label {
+  font-size: 14pt;
+  text-decoration: underline;
+}
+
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.textCell {
+  width: 60%;
+  padding-right: 15px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.imageCell {
+  width: 40%;
+  text-align: center; /* Картинки по центру */
+  vertical-align: top;
+}
+
+.imageWrapper {
+  display: inline-block;
+  margin: 10px 0;
+  text-align: center;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+}
+
+.caption {
+  font-size: 12pt;
+  margin: 8px 0 0;
+  color: #444;
+}
+
+.conclusion {
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 20px 0 15px;
+}
+
+.boldText {
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.participants {
+  margin: 10px 0 20px 20px;
+  line-height: 1.6;
+}
+
+.signature {
+  text-align: left;
+  margin: 40px 0 20px;
+}
+
+.imageCell {
+  width: 40%;
+  text-align: center; /* ✅ Центрируем содержимое ячейки */
+  vertical-align: top;
+}
+
+.imageWrapper {
+  display: inline-block; /* ✅ Чтобы не растягивалось */
+  margin: 10px 0;
+  text-align: center;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  border: none; /* ✅ Убираем рамку */
+}
+
+/* src/NewReport/PreviewModal.module.css */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1200;
+  overflow-y: auto;
+}
+
+.modal {
+  background: white;
+  width: 95%;
+  max-width: 1000px;
+  max-height: 90vh;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+.doc {
+  font-family: "Times New Roman", Times, serif;
+  padding: 20px;
+  line-height: 1.4;
+  color: #000;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 18pt;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.label {
+  font-size: 14pt;
+  text-decoration: underline;
+  margin: 15px 0 5px 0;
+}
+
+.label span {
+  text-decoration: none;
+  font-weight: normal;
+}
+
+.section {
+  margin: 25px 0;
+}
+
+.sectionTitle {
+  font-size: 14pt;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/* Группа изображений — центрирование */
+.imageGroup {
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* ✅ Центрирует по горизонтали */
+  gap: 15px;
+  width: 100%;
+}
+
+/* Обёртка для каждой картинки */
+.imageWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+/* Само изображение — растягивается, но по центру */
+.image {
+  max-width: 100%;
+  height: auto;
+  border: none;
+  display: block;
+  margin: 0 auto; /* ✅ Гарантированное центрирование */
+}
+
+.caption {
+  font-size: 12pt;
+  margin: 8px 0 0;
+  color: #444;
+}
+
+.boldText {
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.participants {
+  margin: 10px 0 20px 20px;
+  line-height: 1.6;
+}
+
+.signature {
+  text-align: left;
+  margin: 40px 0 20px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 30px 0 10px;
+  flex-wrap: wrap;
+}

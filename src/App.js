@@ -1,33 +1,29 @@
 // App.jsx
 import React, { useState, useEffect } from "react";
 import './App.css';
-import TopPanel from './TopPanel/TopPanel.jsx';
-import NavigationMenu from './NavigationMenu/NavigationMenu.jsx';
-import PicturesList from './PicturesList/PicturesList.jsx';
-import EmployeesList from './EmployeesList/EmployeesList.jsx';
-import Employees from './UsersList/UsersList.jsx';
+import Search from './Search/Search.jsx';
+import Report from './Report/Report.jsx';
+import Reference from './Reference/Reference.jsx';
+import Magazine from './Magazine/Magazine.jsx';
+import StartPage from './StartPage/StartPage.jsx';
+
 import { api } from './api';
 
 function App() {
 
-  const [button, setButton] = useState("Снимки");
-
-  var arr = ["Снимки", "Образцы", "Отчёты", "Лаборатории", "Сотрудники"];
+  const [page, setPage] = useState("start");
 
   return (
-    <div className={"common_block"}>
-        <div className={"left_block"}>
-      <NavigationMenu  data={arr}
-        onChange={(content) => setButton(content)}
-        button={button}/>
-       </div>
-
-      <div className={"right_block"}>
-        {button === "Снимки" && <PicturesList />}
-        {button === "Сотрудники" && <EmployeesList />}
-      </div>
-
-    </div>
+  <>
+    {page === "start" && <StartPage setPage={setPage}/>}
+    {page === "magazine" && <Magazine/>}
+    {page === "search" &&
+    <Search/>}
+    {page === "report" &&
+    <Report/>}
+    {page === "reference" &&
+    <Reference/>}
+    </>
   );
 }
 

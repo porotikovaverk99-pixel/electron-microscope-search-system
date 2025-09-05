@@ -1,14 +1,47 @@
 .top_panel {
     display: flex;
     height: 35px;
-    background-color: #fff;
-    border-bottom: 1px solid #E3EEFB;
     padding: 12px 28px 12px 28px;
+}
+
+.top_panel1 {
+
+    background-color: #F7E1FF;
+    border-bottom: 2px solid #E0B6FF;
+}
+
+.top_panel4 {
+
+    background-color: #DFF6FF;
+    border-bottom: 2px solid #AFEBFF;
+}
+
+.top_panel5 {
+
+    background-color: #DEFFEA;
+    border-bottom: 2px solid #ABFFDD;
+}
+
+.top_panel6 {
+
+    background-color: #FFF9D3;
+    border-bottom: 2px solid #FFDB98;
 }
 
 .logo {
     width: 40px;
     height: 35px;
+}
+
+.text {
+    font-size: 17px;
+  font-family: sans-serif;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-left: 10px;
 }
 
 .enter {

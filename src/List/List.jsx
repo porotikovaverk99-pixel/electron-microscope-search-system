@@ -1,141 +1,141 @@
-import React, { useState, useEffect, useRef } from 'react';
+// src/List/List.jsx
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { api } from '../api'; // Импортируем ваш API
 import styles from './List.module.css';
+import Pagination from '../Pagination/Pagination.jsx';
 
 const List = ({
+  activeTable,
   fetchData,
+  filters,
   columns,
   emptyMessage = "Нет данных",
   className = '',
-  title = "Список элементов"
+  title = "Список элементов",
+  initialPage = 1,
+  itemsPerPage = 20,
+  searchQuery = '',
+  tableHeight = '500px',
+  onRowClick,
+  type // ✅ Новый проп
 }) => {
   const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(initialPage);
+  const [totalItems, setTotalItems] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [contextMenu, setContextMenu] = useState({
-    visible: false,
-    x: 0,
-    y: 0,
-    itemId: null
-  });
-  const listRef = useRef(null);
 
-  // Закрытие контекстного меню при клике вне его
+  const isLoadingRef = useRef(isLoading);
   useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (listRef.current && !listRef.current.contains(e.target)) {
-        setContextMenu({ ...contextMenu, visible: false });
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [contextMenu]);
+    isLoadingRef.current = isLoading;
+  }, [isLoading]);
 
-  const loadData = async () => {
+  const loadData = useCallback(async (pageNum = 1) => {
+    if (isLoadingRef.current) return;
     try {
-      setLoading(true);
-      const result = await fetchData();
-      setData(result);
+      setIsLoading(true);
       setError(null);
+      const result = await fetchData(activeTable, filters, pageNum, itemsPerPage, searchQuery);
+      if (!result || !Array.isArray(result.data)) {
+        throw new Error('Некорректный формат ответа от сервера');
+      }
+      setData(result.data);
+      setTotalItems(result.total || 0);
     } catch (err) {
       setError(err.message);
       console.error('Ошибка загрузки данных:', err);
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
-  };
+  }, [activeTable, fetchData, itemsPerPage, searchQuery, filters]);
 
   useEffect(() => {
-    loadData();
-  }, [fetchData]);
+    loadData(page);
+  }, [page, loadData]);
 
-  const handleContextMenu = (e, itemId) => {
-    e.preventDefault();
-    setContextMenu({
-      visible: true,
-      x: e.clientX,
-      y: e.clientY,
-      itemId
-    });
-  };
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
-  const handleDelete = async () => {
-    if (!contextMenu.itemId) return;
-
-    try {
-      // Используем метод delete из вашего API
-      await api.employees.delete(contextMenu.itemId);
-      await loadData(); // Перезагружаем данные после удаления
-      console.log(`Элемент с ID ${contextMenu.itemId} успешно удалён`);
-    } catch (err) {
-      console.error('Ошибка удаления:', err);
-    } finally {
-      setContextMenu({ ...contextMenu, visible: false });
+  const goToPage = (pageNum) => {
+    const newPage = Math.max(1, Math.min(pageNum, totalPages));
+    if (newPage !== page) {
+      setPage(newPage);
     }
   };
 
-  if (loading) {
-    return <div className={`${styles.loading} ${className}`}>Загрузка...</div>;
-  }
-
-  if (error) {
-    return <div className={`${styles.error} ${className}`}>Ошибка: {error}</div>;
-  }
+  // Обработка клика по строке
+  const handleRowClick = (item) => {
+    if (typeof onRowClick === 'function') {
+      onRowClick(item);
+    }
+  };
 
   return (
-    <div className={`${styles.wrapper} ${className}`} ref={listRef}>
+    <div className={`${styles.wrapper} ${className} ${type ? styles[`type${type}`] : ''}`}>
       <div className={styles.header}>
-        <div className={styles.counter}>Найдено {data.length} элементов</div>
+        <p>{title}</p>
+        <div className={styles.counter}>
+          Показано {totalItems === 0 ? 0 : (page - 1) * itemsPerPage + 1}-{Math.min(page * itemsPerPage, totalItems)} из {totalItems} элементов
+        </div>
       </div>
 
-      {data.length === 0 ? (
+      {error && <div className={styles.error}>{error}</div>}
+
+      {!error && data.length === 0 && !isLoading && (
         <div className={styles.empty}>{emptyMessage}</div>
-      ) : (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              {columns.map(column => (
-                <th key={column.key}>{column.title}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((item) => (
-              <tr
-                key={item.id}
-                onContextMenu={(e) => handleContextMenu(e, item.id)}
-                className={styles.row}
-              >
-                {columns.map(column => (
-                  <td key={`${item.id}-${column.key}`}>
-                    {item[column.key] || '-'}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
       )}
 
-      {contextMenu.visible && (
-        <div
-          className={styles.contextMenu}
-          style={{
-            position: 'fixed',
-            left: contextMenu.x,
-            top: contextMenu.y,
-            zIndex: 1000
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div
-            className={styles.contextMenuItem}
-            onClick={handleDelete}
-          >
-            Удалить
-          </div>
+      {(!error && (data.length > 0 || isLoading)) && (
+        <div className={styles.tableContainer} style={{ height: tableHeight }}>
+          <table className={styles.table}>
+            <thead className={styles.tableHeader}>
+              <tr>
+                {columns.map((column) => (
+                  <th key={column.key}>{column.title}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className={styles.tableBody}>
+              {isLoading && data.length === 0 && (
+                <tr>
+                  <td colSpan={columns.length} className={styles.loadingRow}>
+                    Загрузка...
+                  </td>
+                </tr>
+              )}
+              {!error && data.length > 0 && data.map((item) => (
+                <tr
+                  key={item.id || `row-${Math.random()}`}
+                  className={`${styles.row} ${onRowClick ? styles.clickableRow : ''} ${styles[`type${type}`]}`}
+                  onClick={onRowClick ? () => handleRowClick(item) : undefined}
+                >
+                  {columns.map((column) => (
+                    <td key={`${item.id}-${column.key}`}>
+                      {column.render
+                        ? column.render(item[column.key], item)
+                        : (item[column.key] !== undefined && item[column.key] !== null ? item[column.key] : '-')}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              {isLoading && data.length > 0 && (
+                <tr className={styles.loadingOverlayRow}>
+                  <td colSpan={columns.length} className={styles.loadingOverlay}>
+                    Загрузка...
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
+      )}
+
+      {totalItems > 0 && (
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onPageChange={goToPage}
+          disabled={isLoading}
+        />
       )}
     </div>
   );
@@ -146,12 +146,19 @@ List.propTypes = {
   columns: PropTypes.arrayOf(
     PropTypes.shape({
       key: PropTypes.string.isRequired,
-      title: PropTypes.string.isRequired
+      title: PropTypes.string.isRequired,
+      render: PropTypes.func
     })
   ).isRequired,
   emptyMessage: PropTypes.string,
   className: PropTypes.string,
-  title: PropTypes.string
+  title: PropTypes.string,
+  initialPage: PropTypes.number,
+  itemsPerPage: PropTypes.number,
+  searchQuery: PropTypes.string,
+  tableHeight: PropTypes.string,
+  onRowClick: PropTypes.func,
+  type: PropTypes.oneOf([4, 5, 6]) // ✅ Поддержка type 4, 5, 6
 };
 
 export default List;

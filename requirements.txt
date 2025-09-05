@@ -1,0 +1,6 @@
+SQLAlchemy~=2.0.40
+ExifRead~=3.0.0
+easyocr~=1.7.2
+pydantic~=2.11.3
+Flask~=3.1.0
+pandas~=2.2.3

@@ -1,11 +1,10 @@
 .common_block {
-  background-color: #F5FAFF;
+  background-color: #DFF9FF;
   width: 230px;
-  height: 100vh;
+  min-height: 100vh;
   margin: 0px;
   padding-left: 24px;
   padding-right: 24px;
-  border: 1px solid #E2F1FF;
   padding-top: 24px;
   display: flex;
   flex-direction: column;
@@ -21,4 +20,27 @@
 .calendar {
     margin-left: 0px;
     margin-bottom: 20px;
+}
+
+/* Фон для type 4 — светло-голубой */
+.type4 {
+  background-color: #DFF9FF;
+}
+
+/* Фон для type 6 — светло-розовый */
+.type6 {
+  background-color: #FFF9D3;
+}
+
+/* Ховер для кнопок внутри — зависит от type */
+.type4 .nav_button:hover {
+  background-color: #C0EFFF;
+}
+
+.type6 .nav_button:hover {
+  background-color: #FFCCCC;
+}
+
+.type6 .active {
+  background-color: #fff;
 }

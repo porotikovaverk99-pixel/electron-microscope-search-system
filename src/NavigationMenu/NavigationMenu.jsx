@@ -1,16 +1,17 @@
-import React, { useState } from "react";
+// src/NavigationMenu/NavigationMenu.jsx
+import React from "react";
 import styles from "./NavigationMenu.module.css";
 import NavigationButtons from '../NavigationButtons/NavigationButtons.jsx';
-import Calendar from '../Calendar/Calendar.jsx';
 
-export default function NavigationMenu(props) {
+export default function NavigationMenu({ data, onChange, activeItem, type }) {
   return (
-
-      <div className={styles.common_block}>
-          <div className={styles.calendar}>
-            <Calendar/>
-          </div>
-        <NavigationButtons data={props.data} onChange={props.onChange} button={props.button}/>
+    <div className={`${styles.common_block} ${styles[`type${type}`]}`}>
+      <NavigationButtons
+        data={data}
+        onChange={onChange}
+        button={activeItem}
+        type={type}
+      />
     </div>
-  )
+  );
 }

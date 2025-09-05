@@ -1,0 +1,112 @@
+.inputs_block {
+    margin-bottom: 30px;
+}
+
+.right_block {
+
+}
+
+.left_block {
+    width: 50%;
+}
+
+
+.header_block {
+  display: flex;
+  align-items: center; /* Выравнивание по вертикали */
+}
+
+.arrow {
+  display: inline-block;
+  width: 9px;          /* Ширина стрелки */
+  height: 9px;         /* Высота стрелки */
+  border-top: 2px solid black;
+  border-left: 2px solid black;
+  transform: rotate(-45deg);
+  margin-right: 6px;        /* Отступ справа от стрелки */
+  /* Добавляем отступ вниз, чтобы приподнять стрелку */
+    cursor: pointer;
+    margin-top: 5px;
+  margin-left: 20px;
+}
+
+.common_block {
+    display: flex;
+    margin-top: 20px;
+}
+
+.select_block {
+    display: flex;
+    flex-direction: column;
+}
+
+.select_header {
+    font-size: 12px;
+    color: #7F7E7F;
+    font-family: sans-serif;
+    margin-bottom: 4px;
+}
+
+select {
+    appearance: none;
+    width: 100%;
+    padding: 8px;
+    font-size: 13.7px;
+    color: #7F7E7F;
+    font-family: sans-serif;
+    src: local("Onest Regular"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
+    color: #373741;
+    background-color: #fff;
+    border: 1px solid #EDEDED;
+    border-radius: 3px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 14px;
+    height: 35px;
+    margin-bottom: 15px;
+}
+
+select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 768px) {
+    .filter_row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .filter_item {
+        max-width: 100%;
+    }
+
+    .filters_block {
+        padding: 16px;
+    }
+}
+
+.error {
+    color: #DD3F4E;
+    visibility: hidden;
+    font-size: 12px;
+    font-family: sans-serif;
+    src: local("Onest Regular"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
+
+}
+
+.div_content_error {
+    border-color: #DD3F4E;
+}
+
+.error_visible {
+    visibility: visible
+}

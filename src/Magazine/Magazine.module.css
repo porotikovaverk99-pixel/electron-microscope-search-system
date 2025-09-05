@@ -1,0 +1,168 @@
+.page {
+  min-height: 100vh;
+  background-color: #f9f6ff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.common_block {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Кнопки — тёплый сиреневый */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.controls button {
+  padding: 10px 18px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(170, 130, 200, 0.2);
+}
+
+.controls button:first-child {
+  background-color: #c298e6;
+  color: white;
+}
+
+.controls button:last-child {
+  background-color: #b685e0;
+  color: white;
+}
+
+.controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(170, 130, 200, 0.25);
+}
+
+.controls button:disabled {
+  background-color: #e0d6f0;
+  color: #a0a0a0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Вкладки — тёплый сиреневый */
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: 1px solid #c298e6;
+  background-color: #f0e8ff;
+  color: #7a5c99;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  transition: background-color 0.2s;
+}
+
+.tab:hover {
+  background-color: #e6dbff;
+}
+
+.activeTab {
+  background-color: #c298e6;
+  color: white;
+  font-weight: bold;
+  border-color: #c298e6;
+}
+
+/* Контейнер таблицы с прокруткой */
+.tableOuterContainer {
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #c298e6;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 1px 6px rgba(194, 152, 230, 0.15);
+}
+
+/* Сетка — ВАЖНО: все ячейки одинаковой ширины */
+.excelGrid {
+  display: grid;
+  border-collapse: collapse;
+  min-width: max-content; /* предотвращает сжатие */
+}
+
+/* Заголовок колонки (A, B, C...) */
+.colHeader {
+  width: 100px;
+  height: 32px;
+  background-color: #f0e8ff;
+  border-right: 1px solid #d9c7ed;
+  border-bottom: 1px solid #d9c7ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #6b4d94;
+  user-select: none;
+}
+
+/* Заголовок строки (1, 2, 3...) */
+.rowHeader {
+  width: 40px;
+  height: 32px;
+  background-color: #f0e8ff;
+  border-right: 1px solid #d9c7ed;
+  border-bottom: 1px solid #d9c7ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #6b4d94;
+  user-select: none;
+}
+
+/* Ячейка данных */
+.cell {
+  width: 100px;
+  height: 32px;
+  border-right: 1px solid #d9c7ed;
+  border-bottom: 1px solid #d9c7ed;
+  background-color: white;
+}
+
+/* Ввод внутри ячейки */
+.cell input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0 8px;
+  font-size: 13px;
+  color: #333;
+  background: transparent;
+  box-sizing: border-box;
+  transition: background-color 0.15s;
+}
+
+/* Фокус — мягкая подсветка */
+.cell input:focus {
+  background-color: #f8f3ff;
+  font-weight: 500;
+  border-radius: 2px;
+}
+
+/* Опционально: выделение всей строки при фокусе */
+/* .cell input:focus {
+  background-color: #f3ebff;
+  box-shadow: inset 0 0 0 1px #c298e6;
+} */

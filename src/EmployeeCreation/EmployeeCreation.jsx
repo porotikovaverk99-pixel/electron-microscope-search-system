@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./EmployeeCreation.module.css";
 import Header from '../Header/Header.jsx';
 import SuccessText from '../SuccessText/SuccessText.jsx';
@@ -9,6 +9,10 @@ import arrow from '../images/Vector.png';
 import { api } from '../api';
 
 export default function EmployeeCreation(props) {
+
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
     const [inputs, setInputs] = useState([
         { id: 'surname', label: 'Фамилия', value: '', required: true, error: false, errorMessage: 'Не указана фамилия' },
         { id: 'name', label: 'Имя', value: '', required: true, error: false, errorMessage: 'Не указано имя' },

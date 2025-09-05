@@ -1,0 +1,11 @@
+.common_block {
+    display: flex;
+    background-color: #FFFEF7;
+}
+
+.left_block {
+}
+
+.right_block {
+    width: 100%;
+}

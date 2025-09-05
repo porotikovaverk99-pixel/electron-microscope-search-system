@@ -17,11 +17,32 @@
 .div_content {
     border: 1px solid #EDEDED;
     border-radius: 3px;
-    height: 30px;
+    height: 35px;
     padding-left: 4px;
     padding-right: 4px;
     width: 100%;
     box-sizing: border-box;
+    font-size: 14px;
+    font-family: sans-serif;
+    color: #373741;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+}
+
+.div_content_long {
+    border: 1px solid #EDEDED;
+    border-radius: 3px;
+    height: 60px;
+    padding-left: 4px;
+    padding-right: 4px;
+    width: 100%;
+    padding-bottom: auto;
+    padding-top: 4px;
+    box-sizing: border-box;
+    /* Добавьте flexbox для выравнивания editable-input */
+    display: flex;
+    align-items: flex-start;
 }
 
 input:focus {
@@ -48,11 +69,28 @@ input:focus {
 }
 
 .content {
-    font-size: 14px;
+    font-size: 15px;
     font-family: sans-serif;
     color: #373741;
     margin: 10px 8px 10px 8px;
     src: local("Onest Medium"),
        /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestMedium1602-hint.ttf") format("ttf")
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+    height: 100%;
+    color: #373741;
 }
+
+.div_content:hover {
+  border-color: #00ADE7;
+}
+
+.type5 .div_content:hover {
+  border-color: #fff;
+}
+
+.type6 .div_content:hover {
+  border-color: #FFCA68;
+}
+
+
+

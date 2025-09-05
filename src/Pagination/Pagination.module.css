@@ -1,0 +1,49 @@
+/* src/Pagination/Pagination.module.css */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14pt;
+  color: #333;
+  font-size: 15px;
+    font-family: sans-serif;
+    color: #373741;
+
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+   margin-top: 20px;
+}
+
+.pageInfo {
+  white-space: nowrap;
+  font-weight: normal;
+}
+
+.arrowButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.arrowButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.arrowIcon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}

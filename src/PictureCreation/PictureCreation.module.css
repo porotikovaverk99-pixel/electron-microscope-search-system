@@ -1,9 +1,12 @@
 .inputs_block {
-    margin-bottom: 30px;
+    height: 575px;
+
 }
 
-.right_block {
+.left_block {
     width: 50%;
+    height: 100%;
+    margin-right: 24px;
 }
 
 
@@ -27,4 +30,23 @@
 
 .common_block {
     display: flex;
+}
+
+.btn {
+    margin-top: 30px;
+}
+
+.right_block {
+    border: 1px solid #EDEDED;
+    padding: 10px;
+    margin-top: 31px;
+    border-radius: 9px;
+}
+
+img {
+    height: 600px;
+}
+
+.info_block {
+    height: 100%;
 }

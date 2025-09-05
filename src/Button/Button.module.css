@@ -5,10 +5,20 @@
     border: none;
     cursor: pointer;
     margin-right: 10px;
+    font-size: 14px;
+  font-family: sans-serif;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
 }
 
 .blue {
-    background-color: #018ED7;
+    background-color: #00ADE7;
+    color: #fff;
+}
+
+.yellow {
+    background-color: #F3B748;
     color: #fff;
 }
 
@@ -16,4 +26,9 @@
     border: 1px solid #E7E7E7;
     color: #373741;
     background-color: #fff;
+}
+
+.green {
+    background-color: #00D37B;
+    color: #fff;
 }

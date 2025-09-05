@@ -1,0 +1,229 @@
+/* src/MultiSelectModal/MultiSelectModal.module.css */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  overflow-y: auto;
+}
+
+.modal {
+  background: white;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.closeBtn {
+  font-size: 24px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #555;
+  font-weight: bold;
+}
+
+.searchBlock {
+  margin-bottom: 15px;
+  width: 100%;
+  display: flex;
+}
+
+.searchInput {
+  border: 1px solid #EDEDED;
+    border-radius: 3px;
+    height: 35px;
+    padding-left: 4px;
+    padding-right: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-family: sans-serif;
+    color: #373741;
+    src: local("Onest Medium"),
+       /* Если не получилось, загрузит woff2 */
+       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+    margin-right: 10px;
+}
+
+.clearBtn {
+    cursor: pointer;
+}
+
+/* Стили для контейнера таблицы */
+.tableContainer {
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: auto;
+  max-width: 100%;
+  border-radius: 9px; /* ✅ Перенесено сюда */
+  border: 1px solid #E6E6E6; /* ✅ Перенесено сюда */
+  background-color: white; /* ✅ Перенесено сюда */
+  position: relative;
+  /* ВАЖНО: Высота будет устанавливаться инлайн стилем через пропс tableHeight */
+}
+
+/* Стили для таблицы */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  display: table;
+  /* Убраны: border, border-radius, overflow, background-color */
+  /* Теперь они у .tableContainer */
+}
+
+/* Стили для заголовков таблицы */
+.table th {
+  position: sticky;
+  top: 0;
+  background-color: #ECFAFF;
+  font-size: 12px;
+  font-family: sans-serif;
+  color: #7F7E7F;
+  font-weight: 300;
+  padding: 12px 15px;
+  text-align: left;
+  z-index: 2; /* ✅ Поднимаем ещё выше */
+  box-shadow: 0 1px 0 #E6E6E6; /* Опционально: чёткая граница */
+
+}
+
+/* Стили для ячеек таблицы */
+.table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #E6E6E6;
+  color: #373741;
+  cursor: pointer;
+}
+
+/* Убираем линию у последней строки таблицы */
+/* Примечание: Это может конфликтовать с липким заголовком, если скролл очень короткий */
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  height: 100%;
+  width: 0;
+}
+
+.shortRow {
+    width: 10px;
+}
+
+.checkbox {
+  /* Сбрасываем стили браузера */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  /* Размеры */
+  width: 20px;
+  height: 20px;
+
+  /* Граница и закругление */
+  border: 1px solid #C0C0C0;
+  border-radius: 4px;
+  cursor: pointer;
+
+  /* Фон */
+  background-color: white;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Состояние "отмечен" */
+.checkbox:checked {
+  background-color: #FFE681;
+  border: 1px solid #FFE681;
+}
+
+/* Плюсик или галочка внутри */
+.checkbox:checked::after {
+  content: '✔';
+  font-size: 12px;
+  color: #000;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 15px;
+}
+
+.pagination button {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14pt;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #f0f0f0;
+}
+
+.pagination button.activePageButton {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
+}
+
+.actions {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 15px;
+
+}
+
+.noResults {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* Заливка шапки таблицы в зависимости от type */
+.modalType4 .table th {
+  background-color: #ECFAFF;
+}
+
+.modalType5 .table th {
+  background-color: #EAFFF2;
+}
+
+.modalType6 .table th {
+  background-color: #FFFCE6;
+}

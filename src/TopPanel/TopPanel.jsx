@@ -1,14 +1,34 @@
 import React, { useState } from "react";
 import styles from "./TopPanel.module.css";
-import logo from '../images/logo.png';
+import img1 from '../images/magazine.svg';
+import img4 from '../images/search.svg';
+import img5 from '../images/document.svg';
+import img6 from '../images/folder.svg';
 import Tabs from '../Tabs/Tabs.jsx';
 
 export default function TopPanel(props) {
   return (
-      <div className={styles.top_panel}>
-        <img className={styles.logo} src={logo}></img>
-        <Tabs data={props.data} onChange={props.onChange} tab={props.tab}/>
-        <button className={styles.enter} onClick={() => props.onChange("Авторизация")}>{props.isLoggedIn ? "Войти" : "Выйти"}</button>
+      <div className={`${styles.top_panel} ${styles["top_panel" + props.type]}`}>
+          {props.type == 1 && <>
+        <img className={styles.logo} src={img1}></img>
+        <p className={styles.text}>Журнал</p>
+        </>
+        }
+          {props.type == 4 && <>
+        <img className={styles.logo} src={img4}></img>
+        <p className={styles.text}>Поиск данных</p>
+        </>
+        }
+    {props.type == 5 && <>
+        <img className={styles.logo} src={img5}></img>
+        <p className={styles.text}>Отчеты</p>
+        </>
+        }
+    {props.type == 6 && <>
+        <img className={styles.logo} src={img6}></img>
+        <p className={styles.text}>Справочники</p>
+        </>
+        }
     </div>
   )
 }

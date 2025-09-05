@@ -1,5 +1,6 @@
 .App {
   text-align: center;
+  background-color: #f3fff3;
 }
 
 .App-logo {
@@ -37,14 +38,3 @@
   }
 }
 
-.common_block {
-    display: flex;
-    background-color: #fff;
-}
-
-.left_block {
-}
-
-.right_block {
-    width: 100%;
-}

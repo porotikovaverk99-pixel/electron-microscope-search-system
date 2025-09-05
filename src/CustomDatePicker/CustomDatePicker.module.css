@@ -1,0 +1,109 @@
+/* src/CustomDatePicker/CustomDatePicker.module.css */
+
+.datePickerWrapper {
+  width: 100%;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.label {
+  display: block;
+  font-size: 12pt;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.dateInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #EDEDED;
+  border-radius: 3px;
+  font-size: 14pt;
+  color: #373741;
+  background-color: white;
+  height: 35px;
+  box-sizing: border-box;
+}
+
+.dateInput:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+/* Стили для всплывающего календаря */
+.popper {
+  z-index: 1000;
+}
+
+.calendar {
+  border: 1px solid #E6E6E6;
+  border-radius: 9px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  font-size: 14pt;
+  background: white;
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Заголовок календаря */
+.react-datepicker__header {
+  background-color: #ECFAFF;
+  border-bottom: 1px solid #E6E6E6;
+  padding: 10px 0;
+  border-radius: 0 !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-names {
+  color: #7F7E7F;
+  font-weight: 300;
+  font-size: 12pt;
+}
+
+/* Дни недели */
+.react-datepicker__day-name {
+  color: #7F7E7F;
+  font-weight: 300;
+}
+
+/* Дни месяца */
+.react-datepicker__day {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  line-height: 40px;
+  margin: 2px;
+}
+
+.react-datepicker__day:hover {
+  background-color: #f0f0f0;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--selected:hover {
+  background-color: #FFE681 !important;
+  border: 1px solid #C0C0C0;
+  color: #000;
+}
+
+/* Сегодня */
+.react-datepicker__day--today {
+  font-weight: bold;
+  color: #007bff;
+}
+
+/* Навигация */
+.react-datepicker__navigation {
+  top: 10px;
+}
+
+.react-datepicker__navigation-icon {
+  top: 0;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: #555;
+  border-width: 2px 2px 0 0;
+  width: 8px;
+  height: 8px;
+}
