@@ -1,11 +1,12 @@
 .header {
-    font-size: 18px;
-    font-family: sans-serif;
-    color: #373741;
-    src: local("Onest Bold"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestBold1602-hint.ttf") format("ttf");
-    margin: 0px;
-    font-weight: 500;
-    margin-bottom: 12px;
+  font-size: 1.125rem; /* = 18px, но гибко */
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-weight: 400;
+  color: #1d1d1f;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-feature-settings: "kern" 1;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }

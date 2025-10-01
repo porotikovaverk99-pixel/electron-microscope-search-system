@@ -9,7 +9,7 @@ import { Document, Packer, Paragraph, TextRun, ImageRun, AlignmentType } from 'd
  */
 async function getImageData(path) {
   try {
-    const response = await fetch(`http://127.0.0.1:5000/api/image?path=${encodeURIComponent(path)}`);
+    const response = await fetch(`http://127.0.0.1:5000/api/image?name=${encodeURIComponent(path)}`);
     if (!response.ok) throw new Error('Image not found');
     return await response.arrayBuffer();
   } catch (err) {
@@ -96,7 +96,7 @@ export async function generateDocx(report) {
     // Картинки — друг под другом
     if (Array.isArray(section.images) && section.images.length > 0) {
       for (const [imgIdx, img] of section.images.entries()) {
-        const imageData = await getImageData(img.path);
+        const imageData = await getImageData(img.name);
         if (imageData) {
           children.push(
             new Paragraph({

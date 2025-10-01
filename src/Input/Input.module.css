@@ -1,96 +1,133 @@
+/* src/Input/Input.module.css */
+
 .content_block {
-    margin-bottom: 2px;
-    width: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
 }
 
 .header {
-    font-size: 12px;
-    color: #7F7E7F;
-    font-family: sans-serif;
-    src: local("Onest Regular"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
-    margin-bottom: 4px;
-    margin-top: 0px;
+  font-size: 0.85rem;
+  color: #6e6e73;
+  font-weight: 450;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  margin-bottom: 5px;
+  margin-top: 0;
+  font-feature-settings: "kern" 1;
+  letter-spacing: -0.01em;
+  text-align: left;
 }
 
-.div_content {
-    border: 1px solid #EDEDED;
-    border-radius: 3px;
-    height: 35px;
-    padding-left: 4px;
-    padding-right: 4px;
-    width: 100%;
-    box-sizing: border-box;
-    font-size: 14px;
-    font-family: sans-serif;
-    color: #373741;
-    src: local("Onest Medium"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
-}
-
+.div_content,
 .div_content_long {
-    border: 1px solid #EDEDED;
-    border-radius: 3px;
-    height: 60px;
-    padding-left: 4px;
-    padding-right: 4px;
-    width: 100%;
-    padding-bottom: auto;
-    padding-top: 4px;
-    box-sizing: border-box;
-    /* Добавьте flexbox для выравнивания editable-input */
-    display: flex;
-    align-items: flex-start;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #1d1d1f;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  outline: none;
 }
 
-input:focus {
-    outline: none;
-}
-
-.error {
-    color: #DD3F4E;
-    visibility: hidden;
-    font-size: 12px;
-    font-family: sans-serif;
-    src: local("Onest Regular"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
-
-}
-
-.div_content_error {
-    border-color: #DD3F4E;
-}
-
-.error_visible {
-    visibility: visible
-}
-
-.content {
-    font-size: 15px;
-    font-family: sans-serif;
-    color: #373741;
-    margin: 10px 8px 10px 8px;
-    src: local("Onest Medium"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
-    height: 100%;
-    color: #373741;
+.div_content:focus,
+.div_content_long:focus {
+  border-color: #d0d0d2;
+  box-shadow: 0 0 0 2px rgba(42, 200, 168, 0.2);
 }
 
 .div_content:hover {
-  border-color: #00ADE7;
+  border-color: #e0e0e2;
 }
 
-.type5 .div_content:hover {
-  border-color: #fff;
+/* Высота по умолчанию — как у обычного поля */
+.div_content {
+  height: 44px;
+  display: flex;
+  align-items: center;
 }
 
+/* Длинное поле — для многострочного текста */
+.div_content_long {
+  height: auto;
+  min-height: 80px;
+  padding: 12px 14px;
+  align-items: flex-start;
+  resize: vertical;
+}
+
+/* Ошибки */
+.error {
+  color: #d32f2f;
+  font-size: 0.8rem;
+  font-weight: 450;
+  margin-top: 6px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  font-feature-settings: "kern" 1;
+}
+
+.div_content_error {
+  border-color: #d32f2f !important;
+  box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1) !important;
+}
+
+.error_visible {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Содержимое (для отображения, не редактируемое) */
+.content {
+  font-size: 0.95rem;
+  color: #1d1d1f;
+  margin: 10px 8px;
+  padding: 12px 14px;
+  background: #f8f8f9;
+  border-radius: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Цветовые темы — ховер без изменения границы для type5 и type6 */
+.type5 .div_content:hover,
 .type6 .div_content:hover {
-  border-color: #FFCA68;
+  border-color: #f0f0f0; /* Нейтральный ховер — как в состоянии покоя */
 }
 
+/* Акцентные фокусы по типу */
+.type4 .div_content:focus {
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2); /* бирюзовый */
+}
 
+.type5 .div_content:focus {
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); /* зелёный */
+}
 
+.type6 .div_content:focus {
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2); /* янтарный */
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .header {
+    font-size: 0.8rem;
+  }
+
+  .div_content,
+  .div_content_long {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+
+  .content {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+}

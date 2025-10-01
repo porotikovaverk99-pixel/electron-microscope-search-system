@@ -1,0 +1,2 @@
+ВЕРИФИКАЦИЯ ЗАПУЩЕНА
+ОШИБКА: name 'verification_logger' is not defined

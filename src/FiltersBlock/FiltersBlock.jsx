@@ -3,11 +3,33 @@ import React, { useState } from "react";
 import styles from "./FiltersBlock.module.css";
 import Input from "../Input/Input.jsx";
 import MultiSelectModal from "../MultiSelectModal/MultiSelectModal.jsx";
-import CustomDatePicker from "../CustomDatePicker/CustomDatePicker.jsx";
+import useColumnLabels from '../hooks/useColumnLabels';
 
-export default function FiltersBlock({ filters, setFilters, type }) {
+export default function FiltersBlock({ filters, setFilters, type, tableComments = [] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeModal, setActiveModal] = useState(null);
+
+  // Преобразуем фильтры в переведённые версии (как колонки)
+  const translatedFilters = useColumnLabels(
+    filters.map(f => ({ key: f.id, title: f.label })), // приводим к формату { key, title }
+    tableComments
+  );
+
+  console.log(translatedFilters)
+  console.log(tableComments)
+
+  // Создаём маппинг id → title для быстрого поиска
+  const filterTitleMap = {};
+  translatedFilters.forEach(f => {
+    filterTitleMap[f.key] = f.title;
+  });
+
+  // 🔤 Теперь функция просто ищет в маппинге
+  const getTranslatedLabel = (columnId) => {
+    // Убираем _from / _to для дат
+    const baseId = columnId.replace(/_(from|to)$/, '');
+    return filterTitleMap[baseId] || baseId.replace(/_/g, ' ');
+  };
 
   const countFilters = () => {
     return filters.filter(filter => {
@@ -40,7 +62,7 @@ export default function FiltersBlock({ filters, setFilters, type }) {
     <div className={`${styles.filters_block} ${styles["filters_block" + type]}`}>
       <div className={styles.content}>
         <div className={styles.top_block}>
-          <p>Фильтры</p>
+          <p className={styles.header}>Фильтры</p>
           <div className={styles.number_block}>
             <p className={styles.number}>{countFilters()}</p>
           </div>
@@ -51,39 +73,40 @@ export default function FiltersBlock({ filters, setFilters, type }) {
 
         {isOpen && (
           <div className={styles.filters} style={filtersWrapperStyle}>
+            {/* Текстовые и числовые фильтры */}
             {visibleFilters.map(filter => (
               <div key={filter.id} className={styles.inputWrapper} style={filterStyle}>
                 <Input
-                  header={filter.label}
+                  header={getTranslatedLabel(filter.id)}
                   value={filter.value}
                   onChange={(e) => setFilters(filter.id, e.target.value)}
                   type={filter.type}
-                  styleType={type} // ✅ Новый проп — для стилей
+                  styleType={type}
                 />
               </div>
             ))}
 
-            {/* Объединённые фильтры "дата от" и "дата до" */}
+            {/* Фильтры дат (диапазон) */}
             {dateFilters.map(filter => (
               <div key={filter.id} className={styles.inputWrapper} style={filterStyle}>
                 <div className={styles.dateRangeFilter}>
                   <div className={styles.dateRangeInputs}>
                     <div className={styles.dateRangeItem}>
                       <Input
-                        header={filter.label + " от"}
+                        header={getTranslatedLabel(filter.id) + " от"}
                         value={filter.valueFrom || ''}
                         onChange={(e) => setFilters(`${filter.id}_from`, e.target.value)}
                         type="date"
-                        styleType={type} // ✅ Передаём тип
+                        styleType={type}
                       />
                     </div>
                     <div className={styles.dateRangeItem}>
                       <Input
-                        header={filter.label + " до"}
+                        header={getTranslatedLabel(filter.id) + " до"}
                         value={filter.valueTo || ''}
                         onChange={(e) => setFilters(`${filter.id}_to`, e.target.value)}
                         type="date"
-                        styleType={type} // ✅ Передаём тип
+                        styleType={type}
                       />
                     </div>
                   </div>
@@ -91,24 +114,25 @@ export default function FiltersBlock({ filters, setFilters, type }) {
               </div>
             ))}
 
+            {/* Мультиселекты (внешние ключи) */}
             {selectFilters.map(filter => {
               const tableName = filter.tableName;
               return (
                 <div key={filter.id} className={styles.inputWrapper} style={filterStyle}>
                   <Input
-                    header={filter.label}
+                    header={getTranslatedLabel(filter.id)}
                     value={filter.value?.length > 0 ? `${filter.value.length} выбрано` : ""}
                     placeholder="Выберите..."
                     onClick={() => tableName && setActiveModal(filter.id)}
                     readOnly
-                    styleType={type} // ✅ Передаём стиль
+                    styleType={type}
                   />
                   {tableName && (
                     <MultiSelectModal
                       isOpen={activeModal === filter.id}
                       onClose={() => setActiveModal(null)}
                       selected={filter.value || []}
-                      title={`Выберите ${filter.label}`}
+                      title={`${getTranslatedLabel(filter.id)}`}
                       tableName={tableName}
                       onApply={(selectedIds) => setFilters(filter.id, selectedIds)}
                       type={type}

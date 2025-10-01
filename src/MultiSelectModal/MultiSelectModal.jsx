@@ -14,7 +14,8 @@ export default function MultiSelectModal({
   title,
   onApply,
   tableName,
-  type // ✅ Новый проп
+  type,
+  singleSelect = false, // 👈 РЕЖИМ ОДИНОЧНОГО ВЫБОРА
 }) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -24,13 +25,13 @@ export default function MultiSelectModal({
   const [loading, setLoading] = useState(false);
   const [nameField, setNameField] = useState("name");
   const [descField, setDescField] = useState("describe");
+  const [surnameField, setSurnameField] = useState("surname");
   const [displayField, setDisplayField] = useState("name");
-  const [headerTitle, setHeaderTitle] = useState("Наименование");
+  const [headerTitle, setHeaderTitle] = useState("наименование");
   const searchTimeoutRef = useRef(null);
 
-  // ✅ Источник истины — ref
+  // Источник истины — ref
   const allSelectedIds = useRef(new Set(selected));
-  // ✅ Для перерисовки — state
   const [localSelected, setLocalSelected] = useState(new Set(selected));
 
   // Загрузка схемы
@@ -45,24 +46,29 @@ export default function MultiSelectModal({
 
         const hasName = schema.columns.some(col => col.name === 'name');
         const hasDescribe = schema.columns.some(col => col.name === 'describe');
+        const hasSurname = schema.columns.some(col => col.name === 'surname');
 
         setNameField(hasName ? 'name' : null);
         setDescField(hasDescribe ? 'describe' : null);
 
         if (hasName) {
           setDisplayField('name');
-          setHeaderTitle('Наименование');
+          setHeaderTitle('наименование');
         } else if (hasDescribe) {
           setDisplayField('describe');
-          setHeaderTitle('Описание');
+          setHeaderTitle('описание');
+        }
+          else if (hasSurname) {
+          setDisplayField('surname');
+          setHeaderTitle('фамилия');
         } else {
           setDisplayField(null);
-          setHeaderTitle('Значение');
+          setHeaderTitle('значение');
         }
       } catch (err) {
         console.error("Ошибка загрузки схемы:", err);
         setDisplayField('name');
-        setHeaderTitle('Наименование');
+        setHeaderTitle('наименование');
       }
     };
 
@@ -121,8 +127,9 @@ export default function MultiSelectModal({
     setLocalSelected(updated);
   }, [items]);
 
-  // Выбрать всё / снять всё
+  // Выбрать всё / снять всё — ТОЛЬКО ДЛЯ МНОЖЕСТВЕННОГО
   const toggleAll = () => {
+    if (singleSelect) return; // 👈 НЕ ДЕЛАЕМ, ЕСЛИ ОДИНОЧНЫЙ РЕЖИМ
     const currentIds = items.map(item => item.id);
     const isAllSelected = currentIds.every(id => allSelectedIds.current.has(id));
 
@@ -134,8 +141,18 @@ export default function MultiSelectModal({
     setLocalSelected(new Set(allSelectedIds.current));
   };
 
-  // Переключение одного элемента
+  // Переключение одного элемента — работает в обоих режимах
   const toggleItem = (id) => {
+    if (singleSelect) {
+      // 👈 РЕЖИМ ОДИНОЧНОГО ВЫБОРА: выбрали — сразу применяем и закрываем
+      allSelectedIds.current.clear();
+      allSelectedIds.current.add(id);
+      onApply(id); // 👈 ОТПРАВЛЯЕМ ОДНО ЗНАЧЕНИЕ — ЧИСЛО!
+      onClose();   // 👈 СРАЗУ ЗАКРЫВАЕМ
+      return;
+    }
+
+    // 👈 РЕЖИМ МНОЖЕСТВЕННОГО: как было
     if (allSelectedIds.current.has(id)) {
       allSelectedIds.current.delete(id);
     } else {
@@ -144,8 +161,9 @@ export default function MultiSelectModal({
     setLocalSelected(new Set(allSelectedIds.current));
   };
 
-  // Применить выбор
+  // Применить выбор — ТОЛЬКО ДЛЯ МНОЖЕСТВЕННОГО
   const handleApply = () => {
+    if (singleSelect) return; // 👈 НЕ ДЕЛАЕМ, ЕСЛИ ОДИНОЧНЫЙ РЕЖИМ
     onApply(Array.from(allSelectedIds.current));
     onClose();
   };
@@ -154,6 +172,9 @@ export default function MultiSelectModal({
   const handleClear = () => {
     allSelectedIds.current.clear();
     setLocalSelected(new Set());
+    setSearch("");
+    setPage(1);
+    fetchData(1, "");
   };
 
   const goToPage = (pageNum) => {
@@ -169,14 +190,13 @@ export default function MultiSelectModal({
 
   if (!isOpen) return null;
 
-  // Определяем тип кнопки
   const buttonType = type === 4 ? "blue" : type === 5 ? "green" : "yellow";
 
   return (
     <div className={`${styles.overlay} ${type ? styles[`modalType${type}`] : ''}`} onClick={onClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
-          <p className={styles.header}>Выбор значений</p>
+          <p className={styles.header}>{title || "Выбор значений"}</p>
           <img src={close} alt="Закрыть" onClick={onClose} className={styles.closeBtn} />
         </div>
 
@@ -188,7 +208,6 @@ export default function MultiSelectModal({
             onChange={(e) => setSearch(e.target.value)}
             className={styles.searchInput}
           />
-          <img src={clean} alt="Очистить все" onClick={handleClear} className={styles.clearBtn} />
         </div>
 
         <div className={styles.tableContainer}>
@@ -200,17 +219,19 @@ export default function MultiSelectModal({
             <table className={styles.table}>
               <thead>
                 <tr>
-                  <th className={styles.checkboxCol}>
-                    <label className={styles.checkboxLabel}>
-                      <input
-                        type="checkbox"
-                        checked={isAllSelected}
-                        onChange={toggleAll}
-                        className={styles.checkbox}
-                      />
-                    </label>
-                  </th>
-                  <th>ID</th>
+                  {!singleSelect && ( // 👈 ГАЛОЧКА ТОЛЬКО ПРИ МНОЖЕСТВЕННОМ
+                    <th className={styles.checkboxCol}>
+                      <label className={styles.checkboxLabel}>
+                        <input
+                          type="checkbox"
+                          checked={isAllSelected}
+                          onChange={toggleAll}
+                          className={styles.checkbox}
+                        />
+                      </label>
+                    </th>
+                  )}
+                  <th>код</th>
                   <th>{headerTitle}</th>
                 </tr>
               </thead>
@@ -218,18 +239,20 @@ export default function MultiSelectModal({
                 {items.map((item) => (
                   <tr
                     key={item.id}
-                    onClick={() => toggleItem(item.id)}
+                    onClick={() => toggleItem(item.id)} // 👈 КЛИК ПО СТРОКЕ — РАБОТАЕТ В ОБОИХ РЕЖИМАХ
                     className={styles.clickableRow}
                   >
-                    <td className={styles.checkboxCol}>
-                      <label className={styles.checkboxLabel}>
-                        <input
-                          type="checkbox"
-                          checked={localSelected.has(item.id)}
-                          className={styles.checkbox}
-                        />
-                      </label>
-                    </td>
+                    {!singleSelect && ( // 👈 ГАЛОЧКА ТОЛЬКО ПРИ МНОЖЕСТВЕННОМ
+                      <td className={styles.checkboxCol}>
+                        <label className={styles.checkboxLabel}>
+                          <input
+                            type="checkbox"
+                            checked={localSelected.has(item.id)}
+                            className={styles.checkbox}
+                          />
+                        </label>
+                      </td>
+                    )}
                     <td>{item.id}</td>
                     <td>{item[displayField] ?? '—'}</td>
                   </tr>
@@ -239,6 +262,7 @@ export default function MultiSelectModal({
           )}
         </div>
 
+        {/* 👇 ПАГИНАЦИЯ — ВСЕГДА ЕСТЬ — НЕЗАВИСИМО ОТ РЕЖИМА */}
         <Pagination
           page={page}
           totalPages={totalPages}
@@ -246,9 +270,12 @@ export default function MultiSelectModal({
           disabled={loading}
         />
 
-        <div className={styles.actions}>
-          <Button onClick={handleApply} content="Выбрать" type={buttonType} />
-        </div>
+        {/* 👇 КНОПКА "ВЫБРАТЬ" — ТОЛЬКО ПРИ МНОЖЕСТВЕННОМ */}
+        {!singleSelect && (
+          <div className={styles.actions}>
+            <Button onClick={handleApply} content="Выбрать" type={buttonType} />
+          </div>
+        )}
       </div>
     </div>
   );

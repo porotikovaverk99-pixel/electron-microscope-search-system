@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import styles from "./AuthorSelectorModal.module.css";
 import Button from "../Button/Button.jsx";
+import Header from "../Header/Header.jsx";
 import { api } from "../api";
 
 export default function AuthorSelectorModal({ selectedAuthorIds = [], onSave, onClose }) {
@@ -18,8 +19,8 @@ export default function AuthorSelectorModal({ selectedAuthorIds = [], onSave, on
 
         const mapped = data.map(w => ({
           id: w.id,
-          fullName: `${w.surname} ${w.name} ${w.second_name}`.trim(),
-          position: w.id_position_name,
+          fullName: `${w.surname} ${w.first_name} ${w.second_name}`.trim(),
+          position: w.name_position_name,
         }));
 
         setAuthors(mapped);
@@ -57,7 +58,7 @@ export default function AuthorSelectorModal({ selectedAuthorIds = [], onSave, on
   return (
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
-        <h3>Выберите участников</h3>
+        <Header>Выберите участников</Header>
 
         <div className={styles.controls}>
           <input
@@ -67,8 +68,6 @@ export default function AuthorSelectorModal({ selectedAuthorIds = [], onSave, on
             onChange={(e) => setSearch(e.target.value)}
             className={styles.search}
           />
-          <Button onClick={onClose} content="Отмена" type="white" />
-          <Button onClick={handleSave} content="Добавить" type="green" />
         </div>
 
         {loading ? (
@@ -77,11 +76,12 @@ export default function AuthorSelectorModal({ selectedAuthorIds = [], onSave, on
           <div className={styles.list}>
             {filtered.map(author => (
               <div key={author.id} className={styles.item}>
-                <label>
+                <label className={styles.checkboxLabel}>
                   <input
                     type="checkbox"
                     checked={selected.has(author.id)}
                     onChange={() => toggle(author.id)}
+                    className={styles.checkbox}
                   />
                   <span>
                     {author.fullName} – {author.position}
@@ -89,6 +89,7 @@ export default function AuthorSelectorModal({ selectedAuthorIds = [], onSave, on
                 </label>
               </div>
             ))}
+        <Button onClick={handleSave} content="Добавить" type="green" />
           </div>
         )}
       </div>

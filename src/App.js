@@ -1,29 +1,36 @@
-// App.jsx
-import React, { useState, useEffect } from "react";
+// src/App.jsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
-import Search from './Search/Search.jsx';
-import Report from './Report/Report.jsx';
-import Reference from './Reference/Reference.jsx';
-import Magazine from './Magazine/Magazine.jsx';
-import StartPage from './StartPage/StartPage.jsx';
 
-import { api } from './api';
+// Импортируем страницы
+import StartPage from './StartPage/StartPage';
+import Magazine from './Magazine/Magazine';
+import Search from './Search/Search';
+import Report from './Report/Report';
+import Reference from './Reference/Reference';
+import Settings from './Settings/Settings';
 
 function App() {
-
-  const [page, setPage] = useState("start");
-
   return (
-  <>
-    {page === "start" && <StartPage setPage={setPage}/>}
-    {page === "magazine" && <Magazine/>}
-    {page === "search" &&
-    <Search/>}
-    {page === "report" &&
-    <Report/>}
-    {page === "reference" &&
-    <Reference/>}
-    </>
+    <Router>
+      <div className="App">
+        <Routes>
+          {/* Главная страница */}
+          <Route path="/" element={<StartPage />} />
+
+          {/* Остальные страницы */}
+          <Route path="/magazine" element={<Magazine />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/report" element={<Report />} />
+          <Route path="/reference" element={<Reference />} />
+          <Route path="/settings" element={<Settings />} />
+
+          {/* Опционально: редирект с несуществующих путей */}
+          <Route path="*" element={<StartPage />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 

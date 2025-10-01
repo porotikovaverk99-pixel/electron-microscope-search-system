@@ -30,7 +30,7 @@ export default function PreviewModal({ report, onClose, onDownload }) {
                     section.images.map((img, imgIdx) => (
                       <div key={imgIdx} className={styles.imageWrapper}>
                         <img
-                          src={`http://127.0.0.1:5000/api/image?path=${encodeURIComponent(img.path)}`}
+                          src={`http://127.0.0.1:5000/api/image?name=${encodeURIComponent(img.name)}`}
                           alt={img.caption}
                           className={styles.image}
                           onError={(e) => {

@@ -1,109 +1,142 @@
+/* src/NavigationButtons/NavigationButtons.module.css */
+
 .buttons_block {
-    display: flex;
-    flex-direction: column;
-}
-
-.button {
-    color: #373741;
-    font-size: 14px;
-    height: 40px;
-    font-family: sans-serif;
-    src: local("Onest Regular"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
-    border: none;
-    background-color: #DFF6FF;
-    text-align: left;
-    border-radius: 9px;
-    padding-left: 8px;
-    padding-right: 8px;
-    width: 100%;
-}
-
-.button:hover {
-    background-color: #fff;
-    cursor: pointer;
-}
-
-.subpoints {
-    display: flex;
+  display: flex;
   flex-direction: column;
-  border-radius: 0px 0px 9px 9px;
-    border: 1px solid #E5E5E5;
-    background-color: #fff;
-    padding: 0px;
-    margin: 0px;
+  gap: 8px;
+  width: 100%;
 }
 
-.submenu {
+/* Общая кнопка */
+.button,
+.border {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 0.95rem;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-weight: 450;
+  color: #1d1d1f;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s ease;
+  font-feature-settings: "kern" 1;
+}
 
+.button:hover,
+.border:hover {
+  background: #fff;
+}
+
+/* Активное состояние */
+.active {
+  color: #1d1d1f;
+  font-weight: 500;
+  background: #ECF0F2;
+  position: relative;
+}
+
+.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 22px;
+  border-radius: 0 2px 2px 0;
+  background: #2ac8a8; /* бирюзовый по умолчанию */
+}
+
+/* Подменю */
+.subpoints {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #f5f5f6;
+  border-radius: 0 0 14px 14px;
+  padding: 8px 0;
+  margin-top: 4px;
 }
 
 .subpoint {
-    border: none;
-    background-color: #fff;
-    text-align: left;
-    height: 15px;
-    padding-left: 10px;
-    cursor: pointer;
-    color: #7F7E7F;
-    margin-top: 7px;
-    font-size: 15px;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px 16px 10px 36px;
+  cursor: pointer;
+  color: #6e6e73;
+  font-size: 0.9rem;
+  font-weight: 450;
+  width: 100%;
+  transition: color 0.2s ease;
 }
 
-.act {
-    color: #373741;
+.subpoint:hover {
+  color: #1d1d1f;
 }
 
-.active {
-    color: #373741;
-    font-size: 15px;
-    font-family: sans-serif;
-    src: local("Onest Medium"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
-    background-color: #AFEBFF;
-}
-
+/* Скрытие подменю */
 .hidden {
-    display: none;
+  display: none;
 }
 
-.border {
-    color: #373741;
-    font-size: 14px;
-    height: 40px;
-    font-family: sans-serif;
-    src: local("Onest Regular"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestRegular1602-hint.ttf") format("ttf");
-    border: none;
-    background-color: #F5FAFF;
-    text-align: left;
-    border-radius: 9px;
-    padding-left: 8px;
-    padding-right: 8px;
-    width: 100%;
-    border: 1px solid #E5E5E5;
-    background-color: #fff;
-    border-bottom: none;
-    border-radius: 9px 9px 0px 0px;
+/* Тип 4 — бирюзовый */
+.type4 .button,
+.type4 .border {
+  color: #373741;
+}
+.type4 .active {
+  color: #009FD5;
+}
+.type4 .active::before {
+  background: #009FD5;
 }
 
-.sub_active {
-    background-color: #FFE681;
+/* Тип 5 — зелёный */
+.type5 .button,
+.type5 .border {
+  color: #16a34a;
+}
+.type5 .active {
+  color: #16a34a;
+}
+.type5 .active::before {
+  background: #16a34a;
 }
 
-.type6 .button {
-  background-color: #FFF9D3;
+/* Тип 6 — янтарный */
+.type6 .button,
+.type6 .border {
+  color: #A837FF;
 }
-
-
-.type6 .button:hover {
-  background-color: #fff;
-}
-
-/* Активная кнопка — для type6 */
 .type6 .active {
-  background-color: #FFECA0 !important; /* ✅ !important — чтобы перебить предыдущее правило */
+  color: #9E1FFF;
+}
+.type6 .active::before {
+  background: #9E1FFF;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .button,
+  .border,
+  .subpoint {
+    font-size: 0.85rem;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .subpoint {
+    padding-left: 28px;
+  }
+
+  .active::before {
+    width: 2px;
+    height: 20px;
+  }
 }

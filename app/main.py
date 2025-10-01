@@ -1,37 +1,23 @@
-from database.session import init_db, health_check
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from config import Config
-from metadata.metadata import process_image
-from importfromfile.importfromfile import ExcelToSQLiteProcessor
+from exportinfile.exportinfile import export_sqlite_to_excel
+from importfromfile.importfromfile import import_excel_to_db
+from database.session import DatabaseManager
+from metadata.metadata import process_database
+from verification.verification import verification_paths
 
-db = SQLAlchemy()
+import configparser
 
-def create_app(config_class=Config):
-    app = Flask(__name__)
-    app.config.from_object(config_class)
-    print("Инициализация базы данных...")
-    db.init_app(app)
+# Создаем объект конфигурации
+config = configparser.ConfigParser()
 
-    with app.app_context():
-        init_db()
-        if health_check():
-            print("Проверка БД: успешно")
-        else:
-            print("Проверка БД: ошибка")
-            exit(1)
-
-    from app.routes import bp
-    app.register_blueprint(bp)
-
-    return app
-
+# Чтение конфигурации
+config.read('config.ini')
 
 if __name__ == '__main__':
-    app = create_app()
-    #process_image("/home/dasha/Desktop/pr2196/Данные/6T35_006.tif")
-    processor = ExcelToSQLiteProcessor(
-        excel_path = 'C:/Users/Вероника/ReactFolder/ipc/tests/Тест.xlsx'
-    )
-    processor.process_all_sheets()
-    #app.run(debug=True)
+    db_manager = DatabaseManager()
+    try:
+        db_manager.initialize_database()
+
+        verification_paths(db_manager, config['images']['name_table'], config['images']['name_path'])
+
+    except Exception as e:
+        print(f"Ошибка при работе с БД: {e}")

@@ -1,7 +1,19 @@
 
 .info_block {
-    background-color: #F8FCFF;
     border: none;
     padding: 25px;
     height: 100%;
+    border-radius: 9px;
+}
+
+.info_block4 {
+    background-color: #ECFAFF;
+}
+
+.info_block5 {
+    background-color: #EAFFF2;
+}
+
+.info_block6 {
+    background-color: #FAF4FF;
 }

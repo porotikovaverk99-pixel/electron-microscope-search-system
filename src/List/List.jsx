@@ -3,6 +3,8 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import PropTypes from 'prop-types';
 import styles from './List.module.css';
 import Pagination from '../Pagination/Pagination.jsx';
+import useColumnLabels from '../hooks/useColumnLabels';
+import not_found from '../images/not_found.svg';
 
 const List = ({
   activeTable,
@@ -15,9 +17,9 @@ const List = ({
   initialPage = 1,
   itemsPerPage = 20,
   searchQuery = '',
-  tableHeight = '500px',
   onRowClick,
-  type // ✅ Новый проп
+  type,
+  tableComments,
 }) => {
   const [data, setData] = useState([]);
   const [page, setPage] = useState(initialPage);
@@ -50,6 +52,10 @@ const List = ({
   }, [activeTable, fetchData, itemsPerPage, searchQuery, filters]);
 
   useEffect(() => {
+    setPage(initialPage);
+  }, [activeTable, filters, searchQuery, initialPage]);
+
+  useEffect(() => {
     loadData(page);
   }, [page, loadData]);
 
@@ -62,34 +68,39 @@ const List = ({
     }
   };
 
-  // Обработка клика по строке
   const handleRowClick = (item) => {
     if (typeof onRowClick === 'function') {
       onRowClick(item);
     }
   };
 
+  const translatedColumns = useColumnLabels(columns, tableComments);
+
   return (
     <div className={`${styles.wrapper} ${className} ${type ? styles[`type${type}`] : ''}`}>
       <div className={styles.header}>
-        <p>{title}</p>
+        <p className={styles.title}>{title}</p>
         <div className={styles.counter}>
-          Показано {totalItems === 0 ? 0 : (page - 1) * itemsPerPage + 1}-{Math.min(page * itemsPerPage, totalItems)} из {totalItems} элементов
+          Показано {totalItems === 0 ? 0 : (page - 1) * itemsPerPage + 1}-
+          {Math.min(page * itemsPerPage, totalItems)} из {totalItems} элементов
         </div>
       </div>
 
       {error && <div className={styles.error}>{error}</div>}
 
       {!error && data.length === 0 && !isLoading && (
-        <div className={styles.empty}>{emptyMessage}</div>
+        <div className={styles.empty}>
+          <img className={styles.emptyImg} src={not_found} alt="Нет данных" />
+          <div className={styles.emptyText}>{emptyMessage}</div>
+        </div>
       )}
 
       {(!error && (data.length > 0 || isLoading)) && (
-        <div className={styles.tableContainer} style={{ height: tableHeight }}>
+        <div className={styles.tableContainer}>
           <table className={styles.table}>
             <thead className={styles.tableHeader}>
               <tr>
-                {columns.map((column) => (
+                {translatedColumns.map((column) => (
                   <th key={column.key}>{column.title}</th>
                 ))}
               </tr>
@@ -97,7 +108,7 @@ const List = ({
             <tbody className={styles.tableBody}>
               {isLoading && data.length === 0 && (
                 <tr>
-                  <td colSpan={columns.length} className={styles.loadingRow}>
+                  <td colSpan={translatedColumns.length} className={styles.loadingRow}>
                     Загрузка...
                   </td>
                 </tr>
@@ -105,21 +116,31 @@ const List = ({
               {!error && data.length > 0 && data.map((item) => (
                 <tr
                   key={item.id || `row-${Math.random()}`}
-                  className={`${styles.row} ${onRowClick ? styles.clickableRow : ''} ${styles[`type${type}`]}`}
+                  className={`${styles.row} ${onRowClick ? styles.clickableRow : ''}`}
                   onClick={onRowClick ? () => handleRowClick(item) : undefined}
                 >
-                  {columns.map((column) => (
-                    <td key={`${item.id}-${column.key}`}>
+                  {translatedColumns.map((column) => (
+                    <td
+                      key={`${item.id}-${column.key}`}
+                      className={styles.cell}
+                      title={
+                        item[column.key] !== undefined && item[column.key] !== null
+                          ? String(item[column.key])
+                          : '-'
+                      }
+                    >
                       {column.render
                         ? column.render(item[column.key], item)
-                        : (item[column.key] !== undefined && item[column.key] !== null ? item[column.key] : '-')}
+                        : (item[column.key] !== undefined && item[column.key] !== null
+                            ? item[column.key]
+                            : '-')}
                     </td>
                   ))}
                 </tr>
               ))}
               {isLoading && data.length > 0 && (
                 <tr className={styles.loadingOverlayRow}>
-                  <td colSpan={columns.length} className={styles.loadingOverlay}>
+                  <td colSpan={translatedColumns.length} className={styles.loadingOverlay}>
                     Загрузка...
                   </td>
                 </tr>
@@ -156,9 +177,14 @@ List.propTypes = {
   initialPage: PropTypes.number,
   itemsPerPage: PropTypes.number,
   searchQuery: PropTypes.string,
-  tableHeight: PropTypes.string,
   onRowClick: PropTypes.func,
-  type: PropTypes.oneOf([4, 5, 6]) // ✅ Поддержка type 4, 5, 6
+  type: PropTypes.oneOf([4, 5, 6]),
+  tableComments: PropTypes.arrayOf(
+    PropTypes.shape({
+      column_name: PropTypes.string,
+      comment: PropTypes.string
+    })
+  )
 };
 
 export default List;

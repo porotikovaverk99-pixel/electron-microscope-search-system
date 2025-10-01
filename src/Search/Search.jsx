@@ -5,15 +5,23 @@ import TopPanel from '../TopPanel/TopPanel.jsx';
 import NavigationMenu from '../NavigationMenu/NavigationMenu.jsx';
 import ListForm from '../ListForm/ListForm.jsx';
 
-export default function Search() {
+export default function Search({ setPage }) {
   const [activeTable, setActiveTable] = useState(null);
   const [tables, setTables] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Список таблиц, которые нужно исключить
-  const excludedTables = ['Fixative', 'Position', 'Resin', 'Topic'];
+  const excludedTables = ['Fixative', 'Position', 'Resin', 'Topic', 'TableComments'];
 
+  // 🎯 1. Загружаем сохранённую таблицу при первом рендере
+  useEffect(() => {
+    const savedTable = localStorage.getItem('activeTable');
+    if (savedTable) {
+      setActiveTable(savedTable);
+    }
+  }, []); // Только один раз при монтировании
+
+  // 📡 2. Загружаем список всех таблиц (один раз)
   useEffect(() => {
     const loadTables = async () => {
       try {
@@ -21,18 +29,9 @@ export default function Search() {
         if (!response.ok) throw new Error('Failed to fetch tables');
 
         const allTables = await response.json();
-
-        // Фильтруем: оставляем только те, что НЕ в списке исключённых
         const filtered = allTables.filter(table => !excludedTables.includes(table));
 
         setTables(filtered);
-
-        // Устанавливаем первую таблицу из оставшихся
-        if (filtered.length > 0) {
-          setActiveTable(filtered[0]);
-        } else {
-          setActiveTable(null);
-        }
       } catch (err) {
         console.error("Error loading tables:", err);
         setError(err.message);
@@ -42,15 +41,41 @@ export default function Search() {
     };
 
     loadTables();
-  }, []);
+  }, []); // Загружаем один раз
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
-  if (!activeTable) return <div>No tables available</div>;
+  // 🔁 3. После загрузки таблиц — проверяем, валидна ли сохранённая таблица
+  useEffect(() => {
+    if (loading || error) return;
+
+    if (activeTable && tables.includes(activeTable)) {
+      // Таблица валидна — ничего не делаем
+      return;
+    }
+
+    // Если активная таблица не установлена или недоступна — выбираем первую
+    if (tables.length > 0) {
+      const newActive = tables[0];
+      setActiveTable(newActive);
+      localStorage.setItem('activeTable', newActive);
+    } else {
+      setActiveTable(null);
+    }
+  }, [tables, loading, error, activeTable]);
+
+  // 🔄 4. Сохраняем activeTable в localStorage при изменении
+  useEffect(() => {
+    if (activeTable) {
+      localStorage.setItem('activeTable', activeTable);
+    }
+  }, [activeTable]);
+
+  if (loading) return <div className={styles.loading}>Загрузка...</div>;
+  if (error) return <div className={styles.error}>Ошибка: {error}</div>;
+  if (tables.length === 0) return <div className={styles.empty}>Нет доступных таблиц</div>;
 
   return (
     <div>
-      <TopPanel type={4} />
+      <TopPanel type={4} setPage={setPage} />
       <div className={styles.common_block}>
         <div className={styles.left_block}>
           <NavigationMenu
@@ -62,11 +87,14 @@ export default function Search() {
         </div>
 
         <div className={styles.right_block}>
-          <ListForm
-            key={activeTable}
-            activeTable={activeTable}
-            type={4}
-          />
+          {/* 🔥 Рендерим ListForm ТОЛЬКО если activeTable — непустая строка */}
+          {typeof activeTable === 'string' && activeTable.trim() !== '' && (
+            <ListForm
+              key={activeTable}
+              activeTable={activeTable}
+              type={4}
+            />
+          )}
         </div>
       </div>
     </div>

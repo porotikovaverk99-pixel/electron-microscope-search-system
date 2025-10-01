@@ -1,0 +1,268 @@
+.pageContainer {
+  min-height: 100vh;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  animation: elegantFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes elegantFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.centerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  padding: 40px 20px;
+}
+
+.content {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section {
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0 0 24px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pathDisplay {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.statusSection {
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+
+}
+
+.fileStatus {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.statusText {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #f8f9fa;
+}
+
+.helpText {
+  margin: 6px 0;
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.actionButtonPrimary {
+  background: #3C3C3C;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 450;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 200px;
+  letter-spacing: -0.01em;
+  font-feature-settings: "kern" 1;
+}
+
+.actionButtonPrimary:hover:not(:disabled) {
+  background: #292929;
+  transform: translateY(-1px);
+}
+
+.actionButton {
+  background: transparent;
+  color: #1a1a1a;
+  border: 1px solid #e0e0e0;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 450;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 180px;
+  letter-spacing: -0.01em;
+  font-feature-settings: "kern" 1;
+  background: #ffffff;
+}
+
+.actionButton:hover:not(:disabled) {
+  border-color: #d0d0d0;
+  background: #f8f8f8;
+  transform: translateY(-1px);
+}
+
+.quickActions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.quickButton {
+  background: #ffffff;
+  color: #666;
+  border: 1px solid #f0f0f0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 450;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  min-width: 140px;
+  letter-spacing: -0.01em;
+}
+
+.quickButton:hover {
+  background: #f8f8f8;
+  border-color: #e0e0e0;
+  color: #1a1a1a;
+  transform: translateY(-1px);
+}
+
+.additionalActions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.additionalButton {
+  background: #ffffff;
+  color: #666;
+  border: 1px solid #f0f0f0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 450;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: -0.01em;
+}
+
+.additionalButton:hover:not(:disabled) {
+  background: #f8f8f8;
+  border-color: #d0d0d0;
+  color: #1a1a1a;
+  transform: translateY(-1px);
+}
+
+.actionButtonPrimary:disabled,
+.actionButton:disabled,
+.additionalButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.infoSection {
+  background: #f0f8ff;
+  border: 1px solid #d1ecf1;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: left;
+}
+
+.infoSection h3 {
+  margin: 0 0 16px 0;
+  color: #0c5460;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.infoList {
+  margin: 0 0 16px 0;
+  padding-left: 20px;
+  color: #0c5460;
+}
+
+.infoList li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.note {
+  margin: 0;
+  padding: 12px;
+  background: #fff3cd;
+  border-radius: 6px;
+  color: #856404;
+  font-size: 0.9rem;
+  text-align: center;
+  border: 1px solid #ffeaa7;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .centerContainer {
+    padding: 20px 16px;
+  }
+
+  .section {
+    padding: 24px 20px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actionButtonPrimary,
+  .actionButton {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .quickActions {
+    flex-direction: column;
+  }
+
+  .quickButton {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .additionalActions {
+    flex-direction: column;
+  }
+
+  .additionalButton {
+    width: 100%;
+  }
+}

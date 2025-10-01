@@ -1,11 +1,66 @@
+/* src/Search/Search.module.css */
+
 .common_block {
-    display: flex;
-    background-color: #F8FDFF;
+  display: flex;
+  background: #ffffff;
+  min-height: calc(100vh - 64px);
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  gap: 4px; /* вместо margin-right */
+  background: linear-gradient(135deg, #FDFDFD 0%, #FDFDFD 50%, #FDFDFD 100%);
+  animation: elegantFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+
 }
 
 .left_block {
+  flex-shrink: 0;
+  /* Визуальное отделение: лёгкая тень + граница */
+  background: #ffffff;
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+  background: #F6F8F9;
 }
 
 .right_block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+
+}
+
+@media (max-width: 1024px) {
+  .common_block {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .left_block {
+    width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .common_block {
+    flex-direction: column;
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .left_block {
     width: 100%;
+    margin-bottom: 0;
+  }
+}
+
+@keyframes elegantFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

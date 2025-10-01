@@ -1,64 +1,83 @@
-import React, { useState, useEffect } from "react";
+// src/Magazine/Magazine.jsx
+import React, { useState, useEffect, useRef } from "react";
 import styles from "./Magazine.module.css";
 import TopPanel from "../TopPanel/TopPanel.jsx";
+import Header from '../Header/Header.jsx';
 import * as XLSX from "xlsx";
 
-export default function Magazine() {
+export default function Magazine({ setPage }) {
   const [workbook, setWorkbook] = useState(null);
   const [sheetNames, setSheetNames] = useState([]);
   const [activeSheet, setActiveSheet] = useState("");
   const [data, setData] = useState([]);
+  const [excelPath, setExcelPath] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [colWidths, setColWidths] = useState({});
+
+  // Получение текущего пути к Excel
+  useEffect(() => {
+    fetchCurrentExcelPath();
+  }, []);
+
+  const fetchCurrentExcelPath = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/get-excel-path");
+      if (response.ok) {
+        const data = await response.json();
+        setExcelPath(data.excel_path || "");
+      }
+    } catch (error) {
+      console.error("Ошибка при получении пути:", error);
+    }
+  };
 
   // Загрузка Excel-файла
-  const loadFile = () => {
-    fetch("/tests/test.xlsx")
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.arrayBuffer();
-      })
-      .then((buffer) => {
-        // ВАЖНО: для сохранения макросов — используем `cellNF: true` и `bookVBA: true`
-        const wb = XLSX.read(buffer, {
-          type: "array",
-          bookVBA: true,  // сохраняет VBA-макросы (если есть)
-          cellNF: true,   // сохраняет форматы ячеек
+  useEffect(() => {
+    if (!excelPath) return;
+
+    const loadExcelFile = async () => {
+      try {
+        setIsLoading(true);
+        const response = await fetch("http://localhost:5000/api/load-excel", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ excel_path: excelPath }),
         });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const arrayBuffer = await response.arrayBuffer();
+
+        const wb = XLSX.read(arrayBuffer, {
+          type: "array",
+          bookVBA: true,
+          cellNF: true,
+        });
+
         const names = wb.SheetNames;
         setWorkbook(wb);
         setSheetNames(names);
         setActiveSheet(names[0]);
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error("Ошибка загрузки Excel:", err);
         alert("Не удалось загрузить файл: " + err.message);
-      });
-  };
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadExcelFile();
+  }, [excelPath]);
 
   // Обновление данных при смене листа
   useEffect(() => {
     if (!workbook || !activeSheet) return;
-
     const ws = workbook.Sheets[activeSheet];
     const jsonData = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
-    setData(jsonData);
+
+    // Добавляем одну пустую строку если её нет
+    const dataWithEmptyRow = jsonData.length > 0 ? [...jsonData, Array(Math.max(...jsonData.map(r => r.length), 1)).fill("")] : [[""]];
+    setData(dataWithEmptyRow);
   }, [workbook, activeSheet]);
 
-  // Сохранение изменений
-  const saveFile = () => {
-    if (!workbook || !activeSheet) return;
-
-    const ws = XLSX.utils.aoa_to_sheet(data);
-    workbook.Sheets[activeSheet] = ws;
-
-    // Сохраняем с опциями для макросов
-    XLSX.writeFile(workbook, "Отредактировано_Тест.xlsx", {
-      bookType: "xlsx",
-      bookSST: false,
-      type: "binary",
-    });
-  };
-
-  // Редактирование ячейки
   const handleCellChange = (rowIndex, colIndex, value) => {
     const newData = [...data];
     if (!newData[rowIndex]) newData[rowIndex] = [];
@@ -66,7 +85,45 @@ export default function Magazine() {
     setData(newData);
   };
 
-  // Генерация букв: A, B, ..., Z, AA...
+  // Функция добавления новой строки
+  const addNewRow = () => {
+    const newData = [...data];
+    const maxCols = Math.max(...data.map((r) => r.length), 1);
+    const newRow = Array(maxCols).fill("");
+    newData.push(newRow);
+    setData(newData);
+  };
+
+  const saveFile = () => {
+  if (!workbook || !activeSheet) return;
+
+  // Форматируем текущую дату и время: YYYYMMDD_HH-MM-SS
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const seconds = String(now.getSeconds()).padStart(2, '0');
+
+  const timestamp = `${year}${month}${day}_${hours}-${minutes}-${seconds}`;
+  const fileName = `data_${timestamp}.xlsm`;
+
+  // Сохраняем все строки кроме последней пустой (если она действительно пустая)
+  const dataToSave = data.filter((row, index) =>
+    index < data.length - 1 || row.some(cell => cell !== "")
+  );
+
+  const ws = XLSX.utils.aoa_to_sheet(dataToSave);
+  workbook.Sheets[activeSheet] = ws;
+
+  // Сохраняем как .xlsm (с поддержкой макросов)
+  XLSX.writeFile(workbook, fileName, {
+    bookType: "xlsm", // ← важно для .xlsm
+    type: "binary",
+  });
+};
+
   const getColLetter = (colIndex) => {
     let letter = "";
     let n = colIndex + 1;
@@ -80,29 +137,55 @@ export default function Magazine() {
 
   const maxCols = Math.max(...data.map((r) => r.length), 1);
 
+  const getGridTemplateColumns = () => {
+    const widths = Array.from({ length: maxCols }, (_, i) => colWidths[i] || 100);
+    return `44px ${widths.map(w => `${w}px`).join(" ")}`;
+  };
+
+  const startResize = (colIndex, e) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startWidth = colWidths[colIndex] || 100;
+
+    const doResize = (moveEvent) => {
+      const newWidth = startWidth + (moveEvent.clientX - startX);
+      setColWidths(prev => ({ ...prev, [colIndex]: Math.max(60, newWidth) }));
+    };
+
+    const stopResize = () => {
+      document.removeEventListener("mousemove", doResize);
+      document.removeEventListener("mouseup", stopResize);
+    };
+
+    document.addEventListener("mousemove", doResize);
+    document.addEventListener("mouseup", stopResize);
+  };
+
   return (
     <div className={styles.page}>
-      <TopPanel type={1} />
+      <TopPanel type={1} setPage={setPage} />
 
       <div className={styles.common_block}>
-        <h2>📊 Редактор Excel</h2>
+        <Header>Редактор Excel</Header>
 
         <div className={styles.controls}>
-          <button onClick={loadFile}>📥 Загрузить Excel</button>
+          <button onClick={fetchCurrentExcelPath} disabled={isLoading}>
+            {isLoading ? "Загрузка..." : "📥 Загрузить Excel"}
+          </button>
+          <button onClick={addNewRow} disabled={!workbook}>
+            ➕ Добавить строку
+          </button>
           <button onClick={saveFile} disabled={!workbook}>
             💾 Сохранить изменения
           </button>
         </div>
 
-        {/* Вкладки */}
         {sheetNames.length > 0 && (
           <div className={styles.tabs}>
             {sheetNames.map((name) => (
               <button
                 key={name}
-                className={
-                  activeSheet === name ? styles.activeTab : styles.tab
-                }
+                className={activeSheet === name ? styles.activeTab : styles.tab}
                 onClick={() => setActiveSheet(name)}
               >
                 {name}
@@ -111,26 +194,27 @@ export default function Magazine() {
           </div>
         )}
 
-        {/* Таблица с фиксированной высотой и скроллом */}
         {data.length > 0 && (
           <div className={styles.tableOuterContainer}>
             <div
               className={styles.excelGrid}
-              style={{
-                gridTemplateColumns: `40px repeat(${maxCols}, 100px)`,
-              }}
+              style={{ gridTemplateColumns: getGridTemplateColumns() }}
             >
-              {/* Угловая пустая ячейка */}
-              <div className={styles.colHeader}></div>
+              {/* Угловая ячейка */}
+              <div className={styles.corner}></div>
 
               {/* Заголовки колонок */}
               {Array.from({ length: maxCols }, (_, i) => (
-                <div key={`col-${i}`} className={styles.colHeader}>
+                <div key={`col-header-${i}`} className={styles.colHeader}>
                   {getColLetter(i)}
+                  <div
+                    className={styles.resizeHandle}
+                    onMouseDown={(e) => startResize(i, e)}
+                  />
                 </div>
               ))}
 
-              {/* Строки */}
+              {/* Строки данных */}
               {data.map((row, rowIndex) => (
                 <React.Fragment key={`row-${rowIndex}`}>
                   <div className={styles.rowHeader}>{rowIndex + 1}</div>

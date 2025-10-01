@@ -8,6 +8,7 @@ import FiltersBlock from "../FiltersBlock/FiltersBlock.jsx";
 import ElementForm from "../ElementForm/ElementForm.jsx";
 import NewReport from "../NewReport/NewReport.jsx";
 import { api } from "../api";
+import { tableNamesMap } from '../utils/tableNamesMap';
 
 export default function ListForm({ activeTable, type }) {
   const [loading, setLoading] = useState(true);
@@ -20,6 +21,7 @@ export default function ListForm({ activeTable, type }) {
   const [showList, setShowList] = useState(true);
   const [showNewReport, setShowNewReport] = useState(false);
   const [referenceData, setReferenceData] = useState({});
+  const [tableComments, setTableComments] = useState([]);
 
   // Обработчик изменения фильтров
   const handleFilterChange = (id, value) => {
@@ -52,12 +54,6 @@ export default function ListForm({ activeTable, type }) {
     setListFilters([]);
   };
 
-  // Открытие формы создания элемента
-  function openElementForm() {
-    setSelectedItem(null);
-    setShowList(false);
-  }
-
   // Загрузка данных справочника
   const loadReferenceData = async (tableName) => {
     try {
@@ -88,6 +84,30 @@ export default function ListForm({ activeTable, type }) {
         setColumns(schemaData.columns);
         setForeignKeys(schemaData.foreign_keys || []);
 
+        // Безопасная загрузка русских названий
+        const columnsResponse = await fetch(
+          `http://127.0.0.1:5000/api/tables/TableComments/columns?table_name=${activeTable}`
+        );
+
+        let columnsData = [];
+        if (columnsResponse.ok) {
+          try {
+            columnsData = await columnsResponse.json();
+            if (!Array.isArray(columnsData)) {
+              console.warn(`Данные для TableComments не являются массивом:`, columnsData);
+              columnsData = [];
+            }
+          } catch (parseError) {
+            console.warn("Ошибка парсинга JSON для TableComments:", parseError);
+            columnsData = [];
+          }
+        } else {
+          console.warn(`API вернул статус ${columnsResponse.status} для TableComments`);
+        }
+
+        setTableComments(columnsData);
+        console.log(tableComments);
+
         // Загружаем данные всех связанных таблиц
         const refData = {};
         for (const fk of schemaData.foreign_keys || []) {
@@ -95,29 +115,96 @@ export default function ListForm({ activeTable, type }) {
         }
         setReferenceData(refData);
 
-        // Создание фильтров на основе колонок
-        const newFilters = schemaData.columns.reduce((acc, column) => {
+        // --- 🔥 ГЕНЕРАЦИЯ listColumns — АВТОМАТИЧЕСКИЙ ПРОЦЕСС ДЛЯ ВСЕХ *_name ---
+        const listColumns = [];
+
+        // Создаём словарь: "name_laboratory" → "name_laboratory_name"
+        const nameFieldMap = {};
+        schemaData.columns.forEach(col => {
+          if (col.name.endsWith("_name")) {
+            const baseName = col.name.slice(0, -5); // убираем "_name"
+            nameFieldMap[baseName] = col.name; // map["name_laboratory"] = "name_laboratory_name"
+          }
+        });
+
+        // Формируем listColumns
+        schemaData.columns.forEach(column => {
+          // Если это техническое поле вида "name_laboratory" — пропускаем
+          if (column.name in nameFieldMap) {
+            return; // Пропускаем, потому что покажем его "_name" версию
+          }
+
+          // Если это поле "_name" — добавляем его как отдельную колонку
+          if (column.name.endsWith("_name")) {
+            const baseName = column.name.slice(0, -5); // "name_laboratory"
+
+            // Ищем русское название из tableComments
+            const comment = columnsData.find(c => c.column_name === baseName)?.comment;
+            console.log(columnsData);
+            console.log(comment);
+
+            const title = comment || baseName.replace(/^name_/, "").replace(/_/g, " ");
+
+            listColumns.push({
+              key: column.name,
+              title: title,
+              render: (value, item) => {
+                if (value) return value;
+                // Если значение null — показываем код из базового поля
+                const code = item[baseName];
+                return "-";
+              },
+            });
+            return;
+          }
+
+          // Все остальные поля — добавляем как есть
+          const comment = columnsData.find(c => c.column_name === column.name)?.comment;
+          listColumns.push({
+            key: column.name,
+            title: comment || column.name.replace(/_/g, " "),
+          });
+        });
+
+        // --- ГЕНЕРАЦИЯ ФИЛЬТРОВ — АВТОМАТИЧЕСКИЙ ПРОЦЕСС ДЛЯ ВСЕХ *_name ---
+        const newFilters = [];
+
+        schemaData.columns.forEach(column => {
           const filterId = column.name;
           const label = column.name;
 
-          // Внешний ключ → мультиселект
           const fk = schemaData.foreign_keys?.find(
             (f) => f.from_column === column.name
           );
 
-          // Проверка на дату по подстроке в имени
           if (column.name.toLowerCase().includes('date')) {
-            acc.push({
+            newFilters.push({
               id: filterId,
               label,
               type: "date",
               valueFrom: "",
               valueTo: "",
             });
-          }
-          // Мультиселект
-          else if (fk) {
-            acc.push({
+          } else if (fk) {
+            // Если это поле вида "name_laboratory" — фильтруем по "name_laboratory_name"
+            if (column.name in nameFieldMap) {
+              const nameField = nameFieldMap[column.name]; // "name_laboratory_name"
+              newFilters.push({
+                id: nameField,
+                label: column.name.replace(/^name_/, "").replace(/_/g, " "),
+                type: "select",
+                options: refData[fk.to_table]?.map((item) => ({
+                  id: item.name,
+                  name: item.name || String(item.id),
+                })) || [],
+                value: [],
+                tableName: fk.to_table,
+              });
+              return; // Пропускаем обычный фильтр по ID
+            }
+
+            // Обычный фильтр по ID (если не _name)
+            newFilters.push({
               id: filterId,
               label,
               type: "select",
@@ -126,25 +213,23 @@ export default function ListForm({ activeTable, type }) {
                 name: item.name || String(item.id),
               })) || [],
               value: [],
-              tableName: fk.to_table, // ✅ Передаём точное имя таблицы
+              tableName: fk.to_table,
             });
-          }
-          // Обычное поле
-          else {
-            acc.push({
+          } else {
+            newFilters.push({
               id: filterId,
               label,
               type: mapColumnType(column.type),
               value: "",
             });
           }
-
-          return acc;
-        }, []);
+        });
 
         setFilters(newFilters);
+        setListColumns(listColumns);
+
       } catch (error) {
-        console.error("Error loading data:", error);
+        console.error("Error loading schema and data:", error);
         setError(error.message);
       } finally {
         setLoading(false);
@@ -169,29 +254,33 @@ export default function ListForm({ activeTable, type }) {
     return "text";
   };
 
-  // Колонки для отображения в таблице
-  const listColumns = columns.map((column) => ({
-    key: column.name,
-    title: column.name.replace(/_/g, " "),
-  }));
+  // Колонки для отображения в таблице — теперь генерируются динамически
+  const [listColumns, setListColumns] = useState([]);
 
-  // Применение фильтров
   const fetchFilteredBlocks = async () => {
-    const transformedFilters = filters.reduce((acc, filter) => {
-      if (Array.isArray(filter.value) && filter.value.length > 0) {
-        acc.push({ [filter.id]: { in: filter.value } });
-      } else if (filter.valueFrom || filter.valueTo) {
-        const range = {};
-        if (filter.valueFrom) range.gte = filter.valueFrom;
-        if (filter.valueTo) range.lte = filter.valueTo;
-        acc.push({ [filter.id]: range });
-      } else if (filter.value !== "" && filter.value !== 0 && filter.value !== null) {
-        acc.push({ [filter.id]: filter.value });
-      }
-      return acc;
-    }, []);
-    setListFilters(transformedFilters);
-  };
+  const transformedFilters = filters.reduce((acc, filter) => {
+    // Обрабатываем filter.id: удаляем последнюю часть после второго "_"
+    let key = filter.id;
+    const parts = key.split('_');
+    if (parts.length >= 3) {
+      // Оставляем всё, кроме последней части (например, ['name', 'fixative', 'name'] → ['name', 'fixative'])
+      key = parts.slice(0, -1).join('_');
+    }
+
+    if (Array.isArray(filter.value) && filter.value.length > 0) {
+      acc.push({ [key]: { in: filter.value } });
+    } else if (filter.valueFrom || filter.valueTo) {
+      const range = {};
+      if (filter.valueFrom) range.gte = filter.valueFrom;
+      if (filter.valueTo) range.lte = filter.valueTo;
+      acc.push({ [key]: range });
+    } else if (filter.value !== "" && filter.value !== 0 && filter.value !== null) {
+      acc.push({ [key]: filter.value });
+    }
+    return acc;
+  }, []);
+  setListFilters(transformedFilters);
+};
 
   // Клик по строке
   const handleRowClick = (item) => {
@@ -218,20 +307,18 @@ export default function ListForm({ activeTable, type }) {
       {showList && !showNewReport && (
         <div className={styles.page_block}>
           <div>
-            <Header>{activeTable.replace(/_/g, " ")}</Header>
+            <Header>{tableNamesMap[activeTable] || activeTable.replace(/_/g, " ")}</Header>
             <div className={styles.buttons_block}>
               {type === 5 && (
                 <Button onClick={handleNewReport} content="Сформировать отчет" type="green" />
               )}
-              {type !== 5 && (
-                <Button onClick={openElementForm} content="Создать" type={type === 4 ? "blue" : (type === 5 ? "green" : "yellow")} />
-              )}
-              <Button content="Найти" onClick={fetchFilteredBlocks} type="white" />
+
+              <Button content="Найти" onClick={fetchFilteredBlocks} type={type === 4 ? "blue" : (type === 5 ? "white" : "yellow")} />
               <Button onClick={clearAllFilters} content="Очистить" type="white" />
             </div>
 
             {filters.length > 0 && (
-              <FiltersBlock filters={filters} setFilters={handleFilterChange} type={type} />
+              <FiltersBlock filters={filters} setFilters={handleFilterChange} type={type} tableComments={tableComments}/>
             )}
 
             <List
@@ -239,10 +326,10 @@ export default function ListForm({ activeTable, type }) {
               fetchData={api.table.getAll}
               columns={listColumns}
               filters={listFilters}
-              tableHeight="500px"
               emptyMessage="Нет данных"
               onRowClick={handleRowClick}
               type={type}
+              tableComments={tableComments}
             />
           </div>
         </div>
@@ -251,7 +338,7 @@ export default function ListForm({ activeTable, type }) {
       {showNewReport && <NewReport onBack={goBackToList} />}
 
       {!showList && !showNewReport && (
-        <ElementForm item={selectedItem} activeTable={activeTable} setList={setShowList} />
+        <ElementForm item={selectedItem} activeTable={activeTable} setList={setShowList} type={type} />
       )}
     </div>
   );

@@ -7,6 +7,7 @@ import Button from "../Button/Button.jsx";
 import ImageSelectorModal from "./ImageSelectorModal.jsx";
 import AuthorSelectorModal from "./AuthorSelectorModal.jsx";
 import PreviewModal from "./PreviewModal.jsx";
+import close from '../images/close.svg';
 import { generateDocx } from "./generateDocx";
 
 export default function NewReport() {
@@ -89,7 +90,6 @@ export default function NewReport() {
     <div className={styles.page}>
 
       <div className={styles.form_block}>
-        <p className={styles.header}>Формирование отчёта</p>
 
         <div className={styles.inputs}>
           <Input
@@ -121,18 +121,18 @@ export default function NewReport() {
             header="Результаты"
             value={report.results}
             onChange={(e) => updateReport("results", e.target.value)}
-            placeholder="Введите результаты..."
+            placeholder="Введите результаты"
           />
 
           <div className={styles.btn_row}>
             <Button
               onClick={() => setIsAuthorModalOpen(true)}
-              content="Редактировать участников"
+              content="Участники отчёта"
               type="green"
             />
           </div>
 
-          {report.authors.length > 0 && <p>Участников: {report.authors.length}</p>}
+          {report.authors.length > 0 && <p className={styles.parts}> Участников: {report.authors.length}</p>}
         </div>
 
         {/* Разделы */}
@@ -140,13 +140,8 @@ export default function NewReport() {
           {report.sections.map((section) => (
             <div key={section.id} className={styles.section}>
               <div className={styles.sectionHeader}>
-                <p className={styles.sectionHeader}>Раздел</p>
-                <Button
-                  onClick={() => removeSection(section.id)}
-                  content="×"
-                  type="red"
-                  size="small"
-                />
+                <p className={styles.sectionHeader}>{"Раздел"}</p>
+                <img onClick={() => removeSection(section.id)} className={styles.logo} src={close}></img>
               </div>
 
               <Input
@@ -154,7 +149,7 @@ export default function NewReport() {
                 header="Заголовок раздела"
                 value={section.title}
                 onChange={(e) => updateSection(section.id, "title", e.target.value)}
-                placeholder="Введите заголовок..."
+                placeholder="Введите заголовок"
               />
 
               <div className={styles.imageContainer}>
@@ -172,8 +167,8 @@ export default function NewReport() {
                     section.images.map((img) => (
                       <div key={img.id} className={styles.imageItem}>
                         <img
-                          src={`http://127.0.0.1:5000/api/image?path=${encodeURIComponent(
-                            img.path
+                          src={`http://127.0.0.1:5000/api/image?name=${encodeURIComponent(
+                            img.name
                           )}`}
                           alt={img.caption}
                           onError={(e) => {
@@ -191,7 +186,7 @@ export default function NewReport() {
                 header="Заключение раздела"
                 value={section.conclusion}
                 onChange={(e) => updateSection(section.id, "conclusion", e.target.value)}
-                placeholder="Введите заключение..."
+                placeholder="Введите заключение"
               />
             </div>
           ))}

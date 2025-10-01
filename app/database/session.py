@@ -1,132 +1,182 @@
-import os
 from contextlib import contextmanager
-from typing import Generator, Optional
-from sqlalchemy import create_engine, event, text
-from sqlalchemy.orm import sessionmaker, scoped_session
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.engine import Engine
+import os
 from datetime import datetime
-from app.utils.logger import sql_logger
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, declarative_base
+from utils import sql_logger
+from sqlalchemy import text
 
+# Переменная с путем к текущей директории
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Добавление к текущей переменной каталога, в котором будет храниться база данных
 DB_DIR = os.path.join(BASE_DIR, "database")
+# Добавление наименования базы данных
 SQLITE_DB_PATH = os.path.join(DB_DIR, "system.sqlite")
+# URL адрес базы данных
 SQLITE_URL = f"sqlite:///{SQLITE_DB_PATH}"
 
-def setup_sql_logging():
-    @event.listens_for(Engine, "before_cursor_execute")
-    def before_cursor_execute(conn, cursor, statement, parameters, context, executemany):
-        conn.info.setdefault('query_start_time', []).append(datetime.now())
-        sql_logger.debug(f"SQL START:\n{statement}", extra={
-            "params": parameters,
-            "executemany": executemany
-        })
-
-    @event.listens_for(Engine, "after_cursor_execute")
-    def after_cursor_execute(conn, cursor, statement, parameters, context, executemany):
-        duration = datetime.now() - conn.info['query_start_time'].pop(-1)
-        sql_logger.debug(f"SQL FINISHED ({duration.total_seconds():.3f}s)", extra={
-            "duration": duration.total_seconds(),
-            "rowcount": cursor.rowcount
-        })
-
-
-# Инициализация движка БД
-engine = create_engine(
-    SQLITE_URL,
-    connect_args={"check_same_thread": False},
-    pool_pre_ping=True,
-    echo=False
-)
-
-setup_sql_logging()
-
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine,
-    expire_on_commit=False
-)
-
-ScopedSession = scoped_session(SessionLocal)
+# Создание базового класса для декларативного определения моделей SQLAlchemy
+# Все модели наследуются от этого класса для автоматического определения структуры таблиц
 Base = declarative_base()
 
-@contextmanager
-def get_db(session_id: Optional[str] = None) -> Generator:
-    session_id = session_id or f"sess-{datetime.now().strftime('%Y%m%d%H%M%S%f')}"
-    db = ScopedSession()
+class DatabaseManager:
+    """Менеджер для работы с базой данных SQLite.
+    Отвечает за инициализацию подключения, создание структуры БД
+    и управление сессиями работы с базой данных.
+    """
+    def __init__(self):
+        """Инициализация менеджера базы данных."""
+        # Путь к файлу базы данных SQLite
+        self.db_path = SQLITE_DB_PATH
+        # Движок SQLAlchemy для взаимодействия с БД
+        self.engine = None
+        # Фабрика сессий для работы с БД
+        self.Session = None
+        # Директория, где расположен файл БД
+        self.DB_DIR = os.path.dirname(self.db_path)
+        # Ссылка на движок для совместимости (используется в некоторых контекстах)
+        self._bind = None
 
-    sql_logger.info(f"Открытие сессии БД", extra={
-        "session_id": session_id,
-        "db_url": SQLITE_URL
-    })
-    try:
-        yield db
-        db.commit()
-        sql_logger.info("Транзакция успешно зафиксирована", extra={
-            "session_id": session_id,
-            "changes": db.new,
-            "updates": db.dirty
-        })
-    except Exception as e:
-        db.rollback()
-        sql_logger.error("Ошибка транзакции, выполнен откат", extra={
-            "session_id": session_id,
-            "error": str(e),
-            "error_type": type(e).__name__
-        })
-        raise
-    finally:
-        db.close()
-        sql_logger.info("Сессия БД закрыта", extra={
-            "session_id": session_id
-        })
+    @property
+    def bind(self):
+        """Свойство для совместимости, возвращает engine."""
+        return self.engine  # Всегда возвращаем актуальный engine
 
+    def initialize_connection(self):
+        """Инициализирует подключение к базе данных.
+        Returns:
+            bool: True если подключение успешно установлено
+        Raises:
+            Exception: если произошла ошибка при подключении
+        """
+        try:
+            # Создаем директорию для БД, если она не существует
+            os.makedirs(self.DB_DIR, exist_ok=True)
 
-def init_db():
-    try:
-        os.makedirs(DB_DIR, exist_ok=True)
+            # Создаем движок для работы с SQLite базой данных
+            self.engine = create_engine(
+                f'sqlite:///{self.db_path}',  # URL подключения к SQLite
+                connect_args={'check_same_thread': False},  # Разрешаем использование из разных потоков
+                poolclass=None,  # Не используем пул соединений
+                echo=False  # Отключаем вывод SQL-запросов в консоль
+            )
 
-        start_time = datetime.now()
-        Base.metadata.create_all(bind=engine)
-
-        sql_logger.info("Структура БД успешно инициализирована", extra={
-            "tables": list(Base.metadata.tables.keys()),
-            "duration": (datetime.now() - start_time).total_seconds(),
-            "db_path": SQLITE_DB_PATH,
-            "db_size": os.path.getsize(SQLITE_DB_PATH) if os.path.exists(SQLITE_DB_PATH) else 0
-        })
-
-    except Exception as e:
-        sql_logger.critical("Ошибка инициализации БД", extra={
-            "error": str(e),
-            "error_type": type(e).__name__
-        })
-        raise
-
-
-def health_check() -> bool:
-    try:
-        with get_db() as db:
-            tables = db.execute(text("SELECT name FROM sqlite_master WHERE type='table';"))
-            print("Таблицы в БД:", [t[0] for t in tables])
-            columns = db.execute(text("PRAGMA table_info('Изображения');"))
-            print("Таблицы в БД:", [t for t in columns])
-            sql_logger.debug("Проверка БД: успешно")
+            # Создаем фабрику сессий с настройками
+            self.Session = sessionmaker(
+                bind=self.engine,  # Привязываем к созданному движку
+                autocommit=False,  # Отключаем авто-коммит
+                autoflush=False  # Отключаем авто-сброс
+            )
             return True
-    except Exception as e:
-        print(str(e))
-        sql_logger.error("Ошибка подключения к БД", extra={
-            "error": str(e),
-            "error_type": type(e).__name__
-        })
-        return False
 
+        except Exception as e:
+            # Логируем критическую ошибку подключения с деталями
+            sql_logger.critical("Ошибка инициализации подключения", extra={
+                "error": str(e),  # Текст ошибки
+                "error_type": type(e).__name__,  # Тип ошибки
+                "db_path": self.db_path  # Путь к БД для диагностики
+            })
+            raise  # Пробрасываем исключение дальше
 
-@event.listens_for(Engine, "connect")
-def set_sqlite_pragma(dbapi_connection, connection_record):
-    cursor = dbapi_connection.cursor()
-    cursor.execute("PRAGMA foreign_keys=ON")
-    cursor.execute("PRAGMA journal_mode=WAL")
-    cursor.close()
-    sql_logger.debug("SQLite pragma настроены: foreign_keys=ON, journal_mode=WAL")
+    def initialize_database(self):
+        """ Создает структуру таблиц в базе данных на основе моделей.
+        Returns:
+            bool: True если структура БД успешно создана
+        Raises:
+            Exception: если произошла ошибка при создании структуры
+        """
+        # Если движок не инициализирован, сначала устанавливаем подключение
+        if not self.engine:
+            self.initialize_connection()
+
+        try:
+            # Засекаем время начала создания структуры для мониторинга производительности
+            start_time = datetime.now()
+            # Создаем все таблицы, определенные в моделях, наследованных от Base
+            Base.metadata.create_all(bind=self.engine)
+            # Логируем успешное создание структуры БД
+            sql_logger.info("Структура БД успешно инициализирована", extra={
+                "tables": list(Base.metadata.tables.keys()),  # Список созданных таблиц
+                "duration": (datetime.now() - start_time).total_seconds(),  # Время выполнения
+                "db_path": self.db_path,  # Путь к БД
+                "db_size": os.path.getsize(self.db_path) if os.path.exists(self.db_path) else 0  # Размер файла БД
+            })
+            return True
+
+        except Exception as e:
+            # Логируем критическую ошибку создания структуры БД
+            sql_logger.critical("Ошибка инициализации БД", extra={
+                "error": str(e),
+                "error_type": type(e).__name__,
+                "db_path": self.db_path
+            })
+            raise
+
+    @contextmanager
+    def session_scope(self):
+        """Контекстный менеджер для работы с сессией БД.
+        Обеспечивает автоматическое управление транзакциями:
+        - Автоматический коммит при успешном выполнении
+        - Rollback при возникновении исключения
+        - Автоматическое закрытие сессии
+
+        Yields:
+            Session: Объект сессии для работы с БД
+        """
+        # Создаем новую сессию
+        session = self.Session()
+        try:
+            # Предоставляем сессию для использования в блоке with
+            yield session
+            # Если исключений не было, фиксируем изменения
+            session.commit()
+        except Exception as e:
+            # При ошибке откатываем транзакцию
+            session.rollback()
+            # Логируем ошибку транзакции
+            sql_logger.error("Ошибка в транзакции", extra={
+                "error": str(e),
+                "error_type": type(e).__name__
+            })
+            raise  # Пробрасываем исключение дальше
+        finally:
+            # Всегда закрываем сессию, даже при ошибке
+            session.close()
+
+    def _create_error_context(self, error: Exception) -> dict:
+        """Создает контекст для логирования ошибок."""
+        return {
+            "error": str(error),
+            "error_type": type(error).__name__,
+            "db_path": self.db_path,
+            "db_size": self._get_db_size(),
+            "timestamp": datetime.now().isoformat()
+        }
+
+    def _create_success_context(self, execution_time: float) -> dict:
+        """Создает контекст для логирования успешных операций."""
+        return {
+            "tables": list(Base.metadata.tables.keys()),
+            "duration": round(execution_time, 3),
+            "db_path": self.db_path,
+            "db_size": self._get_db_size(),
+            "timestamp": datetime.now().isoformat()
+        }
+
+    def _get_db_size(self) -> int:
+        """Возвращает размер файла БД в байтах."""
+        try:
+            return os.path.getsize(self.db_path) if os.path.exists(self.db_path) else 0
+        except OSError:
+            return 0
+
+    def health_check(self) -> bool:
+        """Проверяет доступность и работоспособность БД."""
+        try:
+            with self.engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            return True
+        except Exception as e:
+            sql_logger.warning("Health check failed",
+                               extra=self._create_error_context(e))
+            return False

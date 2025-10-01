@@ -1,0 +1,152 @@
+2025-10-01 22:15:31,032 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-01 22:15:31,034 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2025-10-01 22:15:31,036 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:15:33,755 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:15:33,761 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:15:33,867 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:15:33] "OPTIONS /api/verification HTTP/1.1" 200 -
+2025-10-01 22:15:34,133 [INFO] root: ����� ����� � ������� Images: 2
+2025-10-01 22:15:34,133 [INFO] root: ��������� �����: offset=0, limit=1000
+2025-10-01 22:15:34,208 [INFO] root: �������� ����� � �����: 2
+2025-10-01 22:15:34,256 [INFO] root: ����� ���������� �������: 6
+2025-10-01 22:15:34,258 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:15:34] "POST /api/verification HTTP/1.1" 200 -
+2025-10-01 22:16:55,653 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables HTTP/1.1" 200 -
+2025-10-01 22:16:55,676 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables HTTP/1.1" 200 -
+2025-10-01 22:16:55,691 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-01 22:16:55,704 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-01 22:16:55,708 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-01 22:16:55,719 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-01 22:16:55,722 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-01 22:16:55,736 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-01 22:16:55,738 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-01 22:16:55,752 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-01 22:16:55,757 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-01 22:16:55,768 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-01 22:16:55,772 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-01 22:16:55,786 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:16:55,786 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-01 22:16:55,788 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:16:55,818 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:16:55,819 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:16:55] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:17:11,323 [INFO] werkzeug:  * Detected change in 'C:\\Users\\��������\\ReactFolder\\ipc2\\app\\utils\\logger.py', reloading
+2025-10-01 22:17:11,756 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:17:14,743 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:17:14,747 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:18:51,177 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-01 22:18:51,180 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2025-10-01 22:18:51,185 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:18:53,471 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:18:53,473 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:18:53,538 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:18:53] "OPTIONS /api/verification HTTP/1.1" 200 -
+2025-10-01 22:18:53,564 [INFO] verification: Начало верификации: таблица Images, колонка path
+2025-10-01 22:18:53,570 [INFO] verification: Всего строк в таблице Images: 2
+2025-10-01 22:18:53,570 [INFO] verification: Обработка батча: offset=0, limit=1000
+2025-10-01 22:18:53,572 [INFO] verification: Получено строк в батче: 2
+2025-10-01 22:18:53,574 [INFO] verification: Верификация завершена. Всего обработано записей: 6
+2025-10-01 22:18:53,574 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:18:53] "POST /api/verification HTTP/1.1" 200 -
+2025-10-01 22:22:22,303 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables HTTP/1.1" 200 -
+2025-10-01 22:22:22,318 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables HTTP/1.1" 200 -
+2025-10-01 22:22:22,327 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-01 22:22:22,339 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-01 22:22:22,340 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-01 22:22:22,351 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-01 22:22:22,352 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-01 22:22:22,361 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-01 22:22:22,362 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-01 22:22:22,374 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-01 22:22:22,375 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-01 22:22:22,386 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-01 22:22:22,387 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-01 22:22:22,398 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:22,400 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:22,410 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-01 22:22:22,414 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:22,420 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:22] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:24,537 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/Images/schema HTTP/1.1" 200 -
+2025-10-01 22:22:24,546 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/Images/schema HTTP/1.1" 200 -
+2025-10-01 22:22:24,550 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/TableComments/columns?table_name=Images HTTP/1.1" 200 -
+2025-10-01 22:22:24,560 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/TableComments/columns?table_name=Images HTTP/1.1" 200 -
+2025-10-01 22:22:24,561 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/Worker HTTP/1.1" 200 -
+2025-10-01 22:22:24,573 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/Worker HTTP/1.1" 200 -
+2025-10-01 22:22:24,574 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/Block HTTP/1.1" 200 -
+2025-10-01 22:22:24,589 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "GET /api/tables/Block HTTP/1.1" 200 -
+2025-10-01 22:22:24,592 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:24,597 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:24] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:25,568 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "GET /api/tables/Laboratory/schema HTTP/1.1" 200 -
+2025-10-01 22:22:25,579 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "GET /api/tables/Laboratory/schema HTTP/1.1" 200 -
+2025-10-01 22:22:25,581 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "GET /api/tables/TableComments/columns?table_name=Laboratory HTTP/1.1" 200 -
+2025-10-01 22:22:25,594 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "GET /api/tables/TableComments/columns?table_name=Laboratory HTTP/1.1" 200 -
+2025-10-01 22:22:25,598 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "GET /api/tables/Worker HTTP/1.1" 200 -
+2025-10-01 22:22:25,611 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "GET /api/tables/Worker HTTP/1.1" 200 -
+2025-10-01 22:22:25,613 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:25,620 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:25] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:26,019 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/Metadata/schema HTTP/1.1" 200 -
+2025-10-01 22:22:26,028 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/Metadata/schema HTTP/1.1" 200 -
+2025-10-01 22:22:26,030 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/TableComments/columns?table_name=Metadata HTTP/1.1" 200 -
+2025-10-01 22:22:26,047 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/TableComments/columns?table_name=Metadata HTTP/1.1" 200 -
+2025-10-01 22:22:26,050 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:26,056 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:26,585 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/Worker/schema HTTP/1.1" 200 -
+2025-10-01 22:22:26,598 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/TableComments/columns?table_name=Worker HTTP/1.1" 200 -
+2025-10-01 22:22:26,602 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/Worker/schema HTTP/1.1" 200 -
+2025-10-01 22:22:26,616 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/Position HTTP/1.1" 200 -
+2025-10-01 22:22:26,617 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/TableComments/columns?table_name=Worker HTTP/1.1" 200 -
+2025-10-01 22:22:26,632 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:26,636 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:26,639 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:26] "GET /api/tables/Position HTTP/1.1" 200 -
+2025-10-01 22:22:30,706 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-01 22:22:30,718 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-01 22:22:30,719 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-01 22:22:30,733 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-01 22:22:30,734 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-01 22:22:30,745 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-01 22:22:30,748 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-01 22:22:30,758 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-01 22:22:30,761 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-01 22:22:30,772 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-01 22:22:30,777 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-01 22:22:30,787 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:30,789 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:30,795 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-01 22:22:30,801 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:22:30,804 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:22:30] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-01 22:24:06,135 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Вероника\\ReactFolder\\ipc2\\app\\verification\\verification.py', reloading
+2025-10-01 22:24:06,386 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:24:13,250 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:24:13,254 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:27:56,925 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Вероника\\ReactFolder\\ipc2\\app\\verification\\verification.py', reloading
+2025-10-01 22:27:57,240 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:27:58,809 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:27:58,812 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:28:12,756 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-01 22:28:12,756 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2025-10-01 22:28:12,757 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:28:13,886 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:28:13,888 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:28:18,416 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:28:18] "OPTIONS /api/verification HTTP/1.1" 200 -
+2025-10-01 22:28:18,720 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:28:18] "[35m[1mPOST /api/verification HTTP/1.1[0m" 500 -
+2025-10-01 22:28:38,396 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Вероника\\ReactFolder\\ipc2\\server\\app.py', reloading
+2025-10-01 22:28:38,628 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:28:39,892 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:28:39,895 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:29:47,346 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-01 22:29:47,346 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2025-10-01 22:29:47,347 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:29:48,499 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:29:48,501 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:31:41,964 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-01 22:31:41,964 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2025-10-01 22:31:41,965 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:31:43,364 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:31:43,367 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:31:44,388 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:31:44] "OPTIONS /api/verification HTTP/1.1" 200 -
+2025-10-01 22:31:44,669 [INFO] verification: Начало верификации: таблица Images, колонка path
+2025-10-01 22:31:44,674 [INFO] verification: Всего строк в таблице Images: 2
+2025-10-01 22:31:44,674 [INFO] verification: Обработка батча: offset=0, limit=1000
+2025-10-01 22:31:44,675 [INFO] verification: Получено строк в батче: 2
+2025-10-01 22:31:44,676 [INFO] verification: Верификация завершена. Всего обработано записей: 6
+2025-10-01 22:31:44,677 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:31:44] "POST /api/verification HTTP/1.1" 200 -

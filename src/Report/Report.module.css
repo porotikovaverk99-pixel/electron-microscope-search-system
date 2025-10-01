@@ -1,5 +1,6 @@
 .common_block {
     display: flex;
+    width: 100%;
     background-color: #F8FFFA;
 }
 

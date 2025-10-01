@@ -7,6 +7,7 @@ export default function Input({
   value,
   onChange,
   error,
+  errorVisible, // 👈 НОВЫЙ ПРОП — ВСЕГДА true, чтобы блок не прыгал
   errorMessage,
   type = "text",
   long = false,
@@ -20,7 +21,7 @@ export default function Input({
 
   return (
     <div className={styles.content_block}>
-      <p className={styles.header}>{header}</p>
+      {header && <p className={styles.header}>{header}</p>}
       <input
         className={`
           ${long ? styles.div_content_long : styles.div_content}
@@ -35,7 +36,11 @@ export default function Input({
         onClick={onClick}
         readOnly={readOnly}
       />
-      <div className={`${styles.error} ${error ? styles.error_visible : ''}`}>
+      {/* 👇 БЛОК ОШИБКИ — ВСЕГДА СУЩЕСТВУЕТ, НО ВИДИМ ТОЛЬКО ПРИ ОШИБКЕ */}
+      <div
+        className={`${styles.error} ${errorVisible ? styles.error_visible : ''}`}
+        style={{ minHeight: '0px' }} // 👈 ФИКСИРОВАННАЯ ВЫСОТА — НЕТ ПРЫЖКОВ!
+      >
         {errorMessage}
       </div>
     </div>

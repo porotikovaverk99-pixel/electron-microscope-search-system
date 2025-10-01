@@ -1,109 +1,132 @@
 /* src/NewReport/NewReport.module.css */
 
 .page {
-  background-color: #F8FFFA;
+  background: #ffffff;
   min-height: 100vh;
-  padding: 20px;
+  padding: 40px;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #fafafa 0%, #f8f8f8 50%, #fafafa 100%);
+  animation: elegantFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes elegantFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .form_block {
   max-width: 1200px;
   margin: 0 auto;
-  background: #EAFFF2;
-  border-radius: 16px;
-  padding: 30px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  border: 1px solid #f0f0f0;
 }
-
-.header {
-  text-align: center;
-  color: #2c3e50;
-  margin-bottom: 30px;
-  font-size: 17px;
-  font-family: sans-serif;
-    src: local("Onest Medium"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
-}
-
-.sectionHeader {
-  text-align: center;
-  color: #2c3e50;
-  margin-bottom: 30px;
-  font-size: 16px;
-  font-family: sans-serif;
-    src: local("Onest Medium"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
-}
-
 
 .inputs {
   display: grid;
-  gap: 16px;
-  margin-bottom: 30px;
+  gap: 20px;
+  margin-bottom: 36px;
 }
 
 .btn_row {
   display: flex;
-  gap: 12px;
-  margin-top: 10px;
+  gap: 16px;
+  margin-top: 8px;
 }
 
-/* Секции */
+/* Секции — карточки разделов */
 .sections {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
 .section {
-  background: #fff;
-  border: 1px solid #e0e6f2;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 0px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 32px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.01);
+  border: 1px solid #f5f5f5;
+}
+
+.section:hover {
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.02);
+  border-color: #eaeaea;
 }
 
 .sectionHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
-.sectionHeader h3 {
+/* Исправленный заголовок "Раздел" — не жирный, элегантный */
+.sectionHeader p {
+  font-size: 1.05rem;
+  font-weight: 450; /* вместо 500 — мягче */
+  color: #1d1d1f;
   margin: 0;
-  color: #34495e;
-  font-size: 18px;
+  letter-spacing: -0.01em;
+  font-feature-settings: "kern" 1;
+  opacity: 0.9;
+}
+
+.logo {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.8;
 }
 
 .imageContainer label {
   display: block;
-  font-size: 14px;
-  color: #555;
-  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #6e6e73;
+  margin-bottom: 12px;
+  font-weight: 450;
 }
 
 .imageContainer {
-  margin-top: 8px;
+  margin: 24px 0;
 }
 
 .imageGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 10px;
-  border: 2px dashed #cfd8dc;
-  border-radius: 8px;
-  padding: 15px;
+  gap: 12px;
+  border: 1px dashed #e0e0e0;
+  border-radius: 14px;
+  padding: 18px;
   min-height: 120px;
   cursor: pointer;
-  transition: all 0.2s;
+  background: #fafafa;
+  transition: all 0.2s ease;
 }
 
 .imageGrid:hover {
-  border-color: #007bff;
-  background: #f0f7ff;
+  border-color: #d0d0d0;
+  background: #f5f5f5;
 }
 
 .addImagePlaceholder {
@@ -111,62 +134,169 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #9e9e9e;
-  font-size: 14px;
+  text-align: center;
+  color: #a0a0a3;
+  font-size: 0.9rem;
+  padding: 10px;
 }
 
 .addImagePlaceholder span {
   font-size: 24px;
   margin-bottom: 4px;
+  font-weight: 300;
+  color: #c0c0c3;
 }
 
 .imageItem {
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid #ddd;
-  background: white;
+  border: 1px solid #f0f0f0;
+  background: #ffffff;
 }
 
 .imageItem img {
   width: 100%;
-  height: 100px;
+  height: 90px;
   object-fit: cover;
+  display: block;
 }
 
+.parts {
+  margin: 12px 0 0;
+  color: #6e6e73;
+  font-size: 0.95rem;
+  font-weight: 450;
+}
+
+/* Кнопка "Добавить раздел" — бирюзовая, светлая, минималистичная */
 .addSectionBtn {
+  display: block;
+  width: 100%;
   text-align: center;
-  margin-top: 0px;
+  padding: 14px;
   cursor: pointer;
-  color: #33A16F;
+  color: #00C878; /* бирюзово-зелёный акцент */
+  background: transparent;
   border: none;
-  background-color: none;
-  font-size: 16px;
-  font-family: sans-serif;
-  background: #EAFFF2;
-    src: local("Onest Medium"),
-       /* Если не получилось, загрузит woff2 */
-       url("../fonts/OnestMedium1602-hint.ttf") format("ttf");
+  font-size: 1.05rem;
+  font-weight: 500;
+  border-radius: 14px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-feature-settings: "kern" 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.addSectionBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(42, 200, 168, 0.04); /* очень лёгкий бирюзовый оверлей */
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+}
+
+.addSectionBtn:hover {
+  color: #01AE69; /* чуть темнее при наведении */
+}
+
+.addSectionBtn:hover::before {
+  opacity: 1;
 }
 
 /* Действия */
 .actions {
   display: flex;
   justify-content: center;
-  gap: 5px;
-  margin-top: 30px;
+  gap: 16px;
+  margin-top: 40px;
 }
 
 .authorsList {
-  margin-top: 10px;
-  font-size: 14px;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: #6e6e73;
 }
 
 .authorsList ul {
-  margin: 5px 0 0;
-  padding-left: 20px;
+  margin: 8px 0 0;
+  padding-left: 24px;
 }
 
 .authorsList li {
-  font-size: 13px;
-  color: #555;
+  font-size: 0.9rem;
+  color: #8e8e93;
+  margin-bottom: 4px;
+}
+
+/* Стили для input и textarea — чистые, без теней и градиентов */
+input, textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  font-size: 1rem;
+  color: #1d1d1f;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #d0d0d0;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #b0b0b3;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .form_block {
+    padding: 32px 24px;
+    border-radius: 18px;
+  }
+
+  .section {
+    padding: 28px 24px;
+    border-radius: 16px;
+  }
+
+  .imageGrid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    padding: 16px;
+    min-height: 110px;
+  }
+
+  .imageItem img {
+    height: 80px;
+  }
+
+  .addSectionBtn {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .actions button {
+    width: 100%;
+  }
 }
