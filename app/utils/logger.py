@@ -73,11 +73,11 @@ def setup_sqlalchemy_logging(
 
 # Инициализация логгеров
 sql_logger = setup_sqlalchemy_logging(
-    log_file='..app/logs/sql.log',
+    log_file='app/logs/sql.log',
     level=logging.DEBUG
 )
 
 logger = setup_logging(
-    log_file='..app/logs/app.log',
+    log_file='app/logs/app.log',
     level=logging.DEBUG
 )

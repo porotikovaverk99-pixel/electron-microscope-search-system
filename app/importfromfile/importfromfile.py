@@ -1,8 +1,8 @@
 import re
 import pandas as pd
 from sqlalchemy import inspect, text
-from database.session import DatabaseManager
-from utils import sql_logger
+from app.database.session import DatabaseManager
+from app.utils.logger import sql_logger
 
 def import_excel_to_db(db_manager: DatabaseManager, excel_path: str):
     """Главная функция импорта из файла в БД.

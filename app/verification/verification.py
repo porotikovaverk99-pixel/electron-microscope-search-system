@@ -3,7 +3,7 @@ from typing import Tuple, List, Dict
 
 import pandas as pd
 from sqlalchemy import text
-from utils.logger import logger
+from app.utils.logger import logger
 
 
 def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> pd.DataFrame:

@@ -9,7 +9,7 @@ import sqlite3
 import pandas as pd
 
 from sqlalchemy import inspect, text
-from utils.logger import logger, sql_logger
+from app.utils.logger import logger, sql_logger
 from datetime import datetime
 
 # >>> ДОБАВЬТЕ ЭТИ ДВЕ СТРОКИ <<<

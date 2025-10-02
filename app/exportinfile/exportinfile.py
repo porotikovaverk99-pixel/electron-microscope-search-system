@@ -4,8 +4,8 @@ import shutil
 import pandas as pd
 from openpyxl import load_workbook
 from sqlalchemy import text, inspect
-from utils import sql_logger
-from utils import logger
+from app.utils.logger import sql_logger
+from app.utils.logger import logger
 
 def export_sqlite_to_excel(db_manager, excel_path=None, start_row=6):
     """
@@ -159,7 +159,7 @@ def generate_new_filename(source_path):
     # Генерируем временную метку в формате ГГГГММДД_ЧЧ:ММ:СС
     timestamp = datetime.now().strftime("%Y%m%d_%H-%M-%S")
     # Возвращаем новый путь: оригинальное_имя_метка.оригинальное_расширение.xlsm
-    return os.path.join("../tests/excel_file/", f"{name}_{timestamp}{ext}.xlsm")
+    return os.path.join("tests/excel_file/", f"{name}_{timestamp}{ext}.xlsm")
 
 def get_table_metadata_as_dataframe(session, table_name):
     """

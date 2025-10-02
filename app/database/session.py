@@ -3,7 +3,7 @@ import os
 from datetime import datetime
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from utils import sql_logger
+from app.utils.logger import sql_logger
 from sqlalchemy import text
 
 # Переменная с путем к текущей директории

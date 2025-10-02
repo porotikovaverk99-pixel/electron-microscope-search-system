@@ -1,16 +1,18 @@
 import sys
 import os
-sys.path.append("../app/")
+sys.path.append("../")
 
 # Теперь импорт
-from exportinfile.exportinfile import export_sqlite_to_excel
-from importfromfile.importfromfile import import_excel_to_db
-from verification.verification import verification_paths
-from metadata.metadata import process_database
-from database.session import DatabaseManager
+from app.exportinfile.exportinfile import export_sqlite_to_excel
+from app.importfromfile.importfromfile import import_excel_to_db
+from app.verification.verification import verification_paths
+from app.metadata.metadata import process_database
+from app.database.session import DatabaseManager
 import configparser
 from flask import Flask, jsonify, request, send_file
+from importlib.resources import files
 from flask_cors import CORS
+
 import sqlite3
 import json
 import os
@@ -21,14 +23,18 @@ import configparser
 config = configparser.ConfigParser()
 
 # Чтение конфигурации
-config.read('../app/config.ini')
+
+cfg_path = files('app') / 'config.ini'
+
+config.read('app/config.ini')
+print('Конфигурация: ', config)
 
 app = Flask(__name__)
 CORS(app)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB_DIR = os.path.join(BASE_DIR, "database")
-SQLITE_DB_PATH = '../database/system.sqlite'
+SQLITE_DB_PATH = 'database/system.sqlite'
 
 @app.route('/api/tables', methods=['GET'])
 def handle_tables():
@@ -698,7 +704,7 @@ def import_from_excel():
     db_manager = DatabaseManager()
     db_manager.initialize_database()
     config = configparser.ConfigParser()
-    config.read('../app/config.ini')
+    config.read('app/config.ini')
 
     # Получаем текущий путь, если секция существует
     if config.has_section('excel') and config.has_option('excel', 'excel_name'):
@@ -765,13 +771,6 @@ def clear_database():
     except Exception as e:
         return jsonify({"error": f"Ошибка при очистке БД: {str(e)}"}), 500
 
-
-import os
-import configparser
-from flask import request, jsonify
-import urllib.parse
-
-
 def update_config_excel_path(new_path):
     """Безопасно обновляет только excel_name, сохраняя весь конфиг"""
     try:
@@ -795,7 +794,6 @@ def update_config_excel_path(new_path):
     except Exception as e:
         print(f"Ошибка при обновлении конфига: {e}")
         return False
-
 
 def fix_path_encoding(file_path):
     """Исправляет проблемы с кодировкой в путях"""
@@ -829,7 +827,6 @@ def fix_path_encoding(file_path):
         print(f"Ошибка при исправлении пути: {e}")
         return file_path
 
-
 @app.route('/api/get-excel-path', methods=['GET'])
 def get_excel_path():
     try:
@@ -845,7 +842,6 @@ def get_excel_path():
         return jsonify({'excel_path': excel_path})
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-
 
 @app.route('/api/set-excel-path', methods=['POST'])
 def set_excel_path():
@@ -889,7 +885,6 @@ def set_excel_path():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-
 @app.route('/api/check-excel-file', methods=['POST'])
 def check_excel_file():
     """Проверяет существование и доступность Excel файла"""
@@ -922,7 +917,6 @@ def check_excel_file():
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-
 
 @app.route('/api/load-excel', methods=['POST'])
 def load_excel():
@@ -963,7 +957,6 @@ def load_excel():
         print(f"Ошибка при загрузке Excel: {str(e)}")
         return jsonify({'error': str(e)}), 500
 
-
 @app.route('/api/save-excel', methods=['POST'])
 def save_excel():
     try:
@@ -1001,7 +994,6 @@ def save_excel():
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-
 
 if __name__ == '__main__':
     app.run(debug=True)
