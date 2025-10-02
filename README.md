@@ -12,20 +12,30 @@
 git clone https://git.miem.hse.ru/2196/ui.git
 cd ui
 git checkout ui
+```
 
-# Создание виртуального окружения
+### Создание виртуального окружения
+```bash
 python -m venv venv
+```
 
-# Активация виртуального окружения
+### Активация виртуального окружения
 # Windows:
+```bash
 venv\Scripts\activate
+```
 # Linux/MacOS:
+```bash
 source venv/bin/activate
+```
 
 # Установка Python зависимостей
+```bash
 pip install -r requirements.txt
+```
 
 # Установка Node.js зависимостей
+```bash
 npm i
 ```
 
