@@ -27,7 +27,7 @@ pip install -r requirements.txt
 
 # Установка Node.js зависимостей
 npm i
-```bash
+```
 
 ## 2. Запуск
 
@@ -35,7 +35,7 @@ npm i
 python -m server.app
 
 npm start
-```bash
+```
 
 Приложение будет доступно по адресу: http://localhost:3000
 
