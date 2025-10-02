@@ -2,10 +2,9 @@ import logging
 import os
 import sys
 from typing import Optional
-
+# from logging.handlers import RotatingFileHandler
 
 class ColorFormatter(logging.Formatter):
-    """Класс для настроек цветного вывода логов в консоль."""
     COLORS = {
         'DEBUG': '\033[36m',
         'INFO': '\033[32m',
@@ -27,43 +26,24 @@ def setup_logging(
         fmt: str = "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
         log_file: Optional[str] = None,
 ) -> logging.Logger:
-    """Настраивает и возвращает настроенный логгер.
-
-    Args:
-        name: Имя логгера (если None - root logger)
-        level: Уровень логирования
-        fmt: Формат строки лога
-        log_file: Путь к файлу для записи логов
-
-    Returns:
-        Настроенный экземпляр логгера
-    """
     logger = logging.getLogger(name)
     logger.setLevel(level)
 
-    # Удаляем существующие обработчики, чтобы избежать дублирования
     for handler in logger.handlers[:]:
         logger.removeHandler(handler)
 
-    # Создаем консольный обработчик
+    # Консоль
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(level)
-    console_formatter = ColorFormatter(fmt)
-    console_handler.setFormatter(console_formatter)
+    console_handler.setFormatter(ColorFormatter(fmt))
     logger.addHandler(console_handler)
 
-    # Если указан файл, добавляем простой FileHandler без ротации
+    # Файл (без ротации!)
     if log_file:
-        # Создаем директорию если нужно
-        log_dir = os.path.dirname(log_file)
-        if log_dir and not os.path.exists(log_dir):
-            os.makedirs(log_dir, exist_ok=True)
-
-        # Используем простой FileHandler вместо RotatingFileHandler
+        os.makedirs(os.path.dirname(log_file), exist_ok=True)
         file_handler = logging.FileHandler(log_file, encoding='utf-8')
         file_handler.setLevel(level)
-        file_formatter = logging.Formatter(fmt)
-        file_handler.setFormatter(file_formatter)
+        file_handler.setFormatter(logging.Formatter(fmt))
         logger.addHandler(file_handler)
 
     logger.propagate = False
@@ -74,19 +54,12 @@ def setup_sqlalchemy_logging(
         log_file: str = 'sqlalchemy.log',
         level: int = logging.INFO,
 ) -> logging.Logger:
-    """Настраивает специализированный логгер для SQLAlchemy."""
-    # Создаем директорию если нужно
-    log_dir = os.path.dirname(log_file)
-    if log_dir and not os.path.exists(log_dir):
-        os.makedirs(log_dir, exist_ok=True)
+    os.makedirs(os.path.dirname(log_file), exist_ok=True)
 
     sqlalchemy_logger = logging.getLogger('sqlalchemy')
-
-    # Удаляем существующие обработчики
     for handler in sqlalchemy_logger.handlers[:]:
         sqlalchemy_logger.removeHandler(handler)
 
-    # Используем простой FileHandler без ротации
     file_handler = logging.FileHandler(log_file, encoding='utf-8')
     file_handler.setFormatter(
         logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -100,11 +73,11 @@ def setup_sqlalchemy_logging(
 
 # Инициализация логгеров
 sql_logger = setup_sqlalchemy_logging(
-    log_file='logs/sql.log',
+    log_file='..app/logs/sql.log',
     level=logging.DEBUG
 )
 
 logger = setup_logging(
-    log_file='logs/app.log',
+    log_file='..app/logs/app.log',
     level=logging.DEBUG
 )

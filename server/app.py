@@ -28,7 +28,7 @@ CORS(app)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB_DIR = os.path.join(BASE_DIR, "database")
-SQLITE_DB_PATH = 'C:/Users/Вероника/ReactFolder/ipc2/database/system.sqlite'
+SQLITE_DB_PATH = '../database/system.sqlite'
 
 @app.route('/api/tables', methods=['GET'])
 def handle_tables():
@@ -719,35 +719,12 @@ def export_from_excel():
     export_sqlite_to_excel(db_manager)
     return jsonify("Экспорт выполнен")
 
-
 @app.route('/api/verification', methods=['POST'])
 def verificate_failes():
-    print("=== ВЕРИФИКАЦИЯ СТАРТ ===")
-
-    try:
-        # ПРОСТО ПРОВЕРЯЕМ ЧТО ВООБЩЕ ДОХОДИТ ДО СЮДА
-        print("1. Создаем db_manager")
-        db_manager = DatabaseManager()
-
-        print("2. Инициализируем БД")
-        db_manager.initialize_database()
-
-        print("3. Получаем конфиг")
-        table_name = config['images']['name_table']
-        path_column = config['images']['name_path']
-        print(f"   Таблица: {table_name}, колонка: {path_column}")
-
-        print("4. Запускаем верификацию")
-        verification_paths(db_manager, table_name, path_column)
-
-        print("5. Верификация завершена")
-        return jsonify("Верификация выполнена")
-
-    except Exception as e:
-        print(f"❌ ОШИБКА: {e}")
-        import traceback
-        traceback.print_exc()  # ВЫВОДИМ ПОЛНЫЙ ТРЕЙСБЭК
-        return jsonify({"error": str(e)}), 500
+    db_manager = DatabaseManager()
+    db_manager.initialize_database()
+    verification_paths(db_manager, config['images']['name_table'], config['images']['name_path'])
+    return jsonify("Верификация выполнена")
 
 @app.route('/api/clear-db', methods=['GET'])
 def clear_database():

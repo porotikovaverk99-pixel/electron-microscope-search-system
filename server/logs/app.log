@@ -150,3 +150,21 @@
 2025-10-01 22:31:44,675 [INFO] verification: Получено строк в батче: 2
 2025-10-01 22:31:44,676 [INFO] verification: Верификация завершена. Всего обработано записей: 6
 2025-10-01 22:31:44,677 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:31:44] "POST /api/verification HTTP/1.1" 200 -
+2025-10-01 22:36:06,548 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Вероника\\ReactFolder\\ipc2\\app\\verification\\verification.py', reloading
+2025-10-01 22:36:06,757 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:36:08,160 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:36:08,162 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:37:12,276 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Вероника\\ReactFolder\\ipc2\\app\\verification\\verification.py', reloading
+2025-10-01 22:37:12,446 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:40:01,311 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-01 22:40:01,312 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2025-10-01 22:40:01,313 [INFO] werkzeug:  * Restarting with stat
+2025-10-01 22:40:02,511 [WARNING] werkzeug:  * Debugger is active!
+2025-10-01 22:40:02,513 [INFO] werkzeug:  * Debugger PIN: 375-667-173
+2025-10-01 22:40:06,505 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:40:06] "OPTIONS /api/verification HTTP/1.1" 200 -
+2025-10-01 22:40:06,792 [INFO] root: Всего строк в таблице Images: 2
+2025-10-01 22:40:06,792 [INFO] root: Обработка батча: offset=0, limit=1000
+2025-10-01 22:40:06,793 [INFO] root: Получено строк в батче: 2
+2025-10-01 22:40:06,794 [INFO] root: Всего обработано записей: 6
+2025-10-01 22:40:06,795 [INFO] werkzeug: 127.0.0.1 - - [01/Oct/2025 22:40:06] "POST /api/verification HTTP/1.1" 200 -

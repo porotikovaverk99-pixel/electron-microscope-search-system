@@ -159,7 +159,7 @@ def generate_new_filename(source_path):
     # Генерируем временную метку в формате ГГГГММДД_ЧЧ:ММ:СС
     timestamp = datetime.now().strftime("%Y%m%d_%H-%M-%S")
     # Возвращаем новый путь: оригинальное_имя_метка.оригинальное_расширение.xlsm
-    return os.path.join(dir_name, f"{name}_{timestamp}{ext}.xlsm")
+    return os.path.join("../tests/excel_file/", f"{name}_{timestamp}{ext}.xlsm")
 
 def get_table_metadata_as_dataframe(session, table_name):
     """

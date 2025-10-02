@@ -1,49 +1,37 @@
 import os
 from typing import Tuple, List, Dict
+
 import pandas as pd
 from sqlalchemy import text
-import logging
-import os
-
-# ЖЕСТКАЯ НАСТРОЙКА ЛОГГЕРА
-logging.basicConfig(
-    level=logging.DEBUG,
-    format='%(asctime)s [%(levelname)s] %(name)s: %(message)s',
-    handlers=[
-        logging.FileHandler('logs/app.log', encoding='utf-8'),
-        logging.FileHandler('logs/verification.log', encoding='utf-8'),
-        logging.StreamHandler()
-    ]
-)
-
-# ЗАСТАВЛЯЕМ SQLALCHEMY ПИСАТЬ ЛОГИ
-logging.getLogger('sqlalchemy.engine').setLevel(logging.INFO)
-
-logger = logging.getLogger('verification')
-
-# Остальной код...
+from utils.logger import logger
 
 
 def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> pd.DataFrame:
     """
-    Проверяет существование файлов по путям из таблицы.
+    Проверяет существование файлов по путям из таблицы: если путь является директорией, проверяет все файлы внутри нее.
+    Args:
+        db_manager: Менеджер базы данных для установления соединения
+        table_name: Название таблицы, содержащей пути к файлам
+        path_column: Название столбца с путями к файлам
+        batch_size: Размер пакета для обработки данных.
+                                   По умолчанию 1000 записей за раз.
+    Returns:
+        pd.DataFrame: DataFrame с результатами проверки
     """
-    results = []
-
-    # Используем verification_logger вместо logger
-    logger.info(f"Начало верификации: таблица {table_name}, колонка {path_column}")
-
+    results = []  # Список для хранения результатов проверки
+    # Устанавливаем соединение с базой данных через контекстный менеджер
     with db_manager.session_scope() as session:
-        connection = session.connection()
+        connection = session.connection()  # Получаем объект соединения
+        # Получаем общее количество строк в таблице
         count_query = text(f"SELECT COUNT(*) FROM {table_name}")
         total_count_result = pd.read_sql(count_query, connection)
+        # Извлекаем количество строк, учитывая разные форматы возвращаемых данных
         total_count = total_count_result.iloc[0, 0] if hasattr(total_count_result, 'iloc') else total_count_result[0][0]
-
         logger.info(f"Всего строк в таблице {table_name}: {total_count}")
-
+        # Обрабатываем данные батчами для оптимизации использования памяти
         for offset in range(0, total_count, batch_size):
             logger.info(f"Обработка батча: offset={offset}, limit={batch_size}")
-
+            # Выбираем данные текущего батча используя LIMIT и OFFSET
             query = text(f"""
                 SELECT * 
                 FROM {table_name} 
@@ -51,11 +39,13 @@ def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> 
             """)
             batch_data = pd.read_sql(query, connection)
             logger.info(f"Получено строк в батче: {len(batch_data)}")
-
+            # Обрабатываем каждую строку в текущем батче
             for index, row in batch_data.iterrows():
+                # Вычисляем глобальный номер строки во всей таблице
                 row_number = offset + index + 1
+                # Извлекаем путь из указанного столбца, проверяя его наличие в строке
                 file_path = row[path_column] if path_column in row else None
-
+                # Проверяем валидность пути: не None, строка, не пустая после trim
                 if not file_path or not isinstance(file_path, str) or not file_path.strip():
                     results.append({
                         'Номер строки': row_number,
@@ -65,11 +55,12 @@ def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> 
                         'Ошибка при доступе к файлу': 'Путь не указан или пуст',
                         'Тип': 'Невалидный путь'
                     })
-                    continue
-
+                    continue  # Переходим к следующей строке
+                # Нормализуем путь: преобразуем в абсолютный путь
                 try:
                     file_path = os.path.abspath(os.path.expanduser(file_path.strip()))
                 except Exception as e:
+                    # В случае ошибки нормализации
                     results.append({
                         'Номер строки': row_number,
                         'Путь к файлу': file_path,
@@ -79,10 +70,12 @@ def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> 
                         'Тип': 'Невалидный путь'
                     })
                     continue
-
+                # Проверяем доступ к файлу/директории с обработкой исключений
                 try:
+                    # Функция check_file_access возвращает кортеж (статус, ошибка)
                     exists, error_info = check_file_access(file_path)
                     if exists == 'Директория':
+                        # Если путь ведет к директории, добавляем запись о самой директории
                         results.append({
                             'Номер строки': row_number,
                             'Путь к файлу': file_path,
@@ -91,9 +84,12 @@ def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> 
                             'Ошибка при доступе к файлу': error_info,
                             'Тип': 'Директория'
                         })
+                        # Рекурсивно обрабатываем все файлы внутри директории
+                        # process_directory возвращает список результатов для всех найденных файлов
                         dir_results = process_directory(file_path, row_number)
-                        results.extend(dir_results)
+                        results.extend(dir_results)  # Добавляем результаты к общему списку
                     else:
+                        # Если это файл или другой тип объекта
                         results.append({
                             'Номер строки': row_number,
                             'Путь к файлу': file_path,
@@ -103,6 +99,7 @@ def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> 
                             'Тип': 'Файл' if exists == 'Да' else 'Неизвестный'
                         })
                 except Exception as e:
+                    # Ловим любые неожиданные исключения при проверке доступа
                     logger.error(f"Ошибка при проверке пути {file_path}: {e}")
                     results.append({
                         'Номер строки': row_number,
@@ -112,8 +109,9 @@ def verification_paths(db_manager, table_name, path_column, batch_size=1000) -> 
                         'Ошибка при доступе к файлу': f'Неожиданная ошибка: {str(e)}',
                         'Тип': 'Ошибка проверки'
                     })
-
-    logger.info(f"Верификация завершена. Всего обработано записей: {len(results)}")
+    # Логируем общее количество обработанных записей
+    logger.info(f"Всего обработано записей: {len(results)}")
+    # Преобразуем список результатов в DataFrame
     return pd.DataFrame(results)
 
 def check_file_access(file_path: str) -> Tuple[str, str]:
@@ -184,4 +182,3 @@ def process_directory(directory_path: str, row_number: int) -> List[Dict]:
                 'Тип': 'Директория (ошибка обхода)'
         })
     return dir_results
-
