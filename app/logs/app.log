@@ -2511,3 +2511,271 @@ PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Veronika\\ReactFolder
 2025-10-02 15:38:23,125 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:38:23] "OPTIONS /api/check-excel-file HTTP/1.1" 200 -
 2025-10-02 15:38:23,390 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:38:23] "POST /api/check-excel-file HTTP/1.1" 200 -
 2025-10-02 15:38:23,438 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:38:23] "POST /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:41:30,078 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:30] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:41:30,338 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:30] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:41:30,403 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:30] "OPTIONS /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:41:30,419 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:30] "OPTIONS /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:41:30,712 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:30] "POST /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:41:30,956 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:30] "POST /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:41:43,735 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:43] "OPTIONS /api/verification HTTP/1.1" 200 -
+2025-10-02 15:41:44,003 [INFO] root: Всего строк в таблице Images: 2
+2025-10-02 15:41:44,004 [INFO] root: Обработка батча: offset=0, limit=1000
+2025-10-02 15:41:44,007 [INFO] root: Получено строк в батче: 2
+2025-10-02 15:41:44,010 [INFO] root: Всего обработано записей: 6
+2025-10-02 15:41:44,022 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:41:44] "POST /api/verification HTTP/1.1" 200 -
+2025-10-02 15:43:30,023 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables HTTP/1.1" 200 -
+2025-10-02 15:43:30,054 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables HTTP/1.1" 200 -
+2025-10-02 15:43:30,056 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/Images/schema HTTP/1.1" 200 -
+2025-10-02 15:43:30,068 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/TableComments/columns?table_name=Images HTTP/1.1" 200 -
+2025-10-02 15:43:30,069 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/Images/schema HTTP/1.1" 200 -
+2025-10-02 15:43:30,088 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/Worker HTTP/1.1" 200 -
+2025-10-02 15:43:30,090 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/TableComments/columns?table_name=Images HTTP/1.1" 200 -
+2025-10-02 15:43:30,104 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/Block HTTP/1.1" 200 -
+2025-10-02 15:43:30,105 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/Worker HTTP/1.1" 200 -
+2025-10-02 15:43:30,120 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:43:30,122 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:43:30,125 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "GET /api/tables/Block HTTP/1.1" 200 -
+2025-10-02 15:43:30,133 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:43:30,141 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:30] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:43:31,000 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:31] "GET /api/tables/Metadata/schema HTTP/1.1" 200 -
+2025-10-02 15:43:31,012 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:31] "GET /api/tables/TableComments/columns?table_name=Metadata HTTP/1.1" 200 -
+2025-10-02 15:43:31,014 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:31] "GET /api/tables/Metadata/schema HTTP/1.1" 200 -
+2025-10-02 15:43:31,036 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:31] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:43:31,037 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:31] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:43:31,045 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:43:31] "GET /api/tables/TableComments/columns?table_name=Metadata HTTP/1.1" 200 -
+2025-10-02 15:46:00,335 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:00] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:46:00,597 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:00] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:46:00,658 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:00] "OPTIONS /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:46:00,659 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:00] "OPTIONS /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:46:00,927 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:00] "POST /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:46:00,977 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:00] "POST /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:46:33,056 [INFO] werkzeug:  * Detected change in 'C:\\Users\\Вероника\\pr\\ui\\server\\app.py', reloading
+2025-10-02 15:46:33,490 [INFO] werkzeug:  * Restarting with stat
+2025-10-02 15:46:35,645 [WARNING] werkzeug:  * Debugger is active!
+2025-10-02 15:46:35,648 [INFO] werkzeug:  * Debugger PIN: 854-114-387
+2025-10-02 15:46:35,737 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:35] "GET /api/clear-db HTTP/1.1" 200 -
+2025-10-02 15:46:35,742 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:35] "OPTIONS /api/import HTTP/1.1" 200 -
+2025-10-02 15:46:37,728 [INFO] root: Начало обработки папки: tests/images/test1
+2025-10-02 15:46:37,729 [INFO] root: Начало обработки изображения: tests/images/test1\image1.png
+2025-10-02 15:46:37,730 [INFO] root: Файл нужного типа tests/images/test1\image1.png
+2025-10-02 15:46:37,760 [DEBUG] exifread: PNG format recognized in data[0:8]=89504e470d0a1a0a
+2025-10-02 15:46:37,761 [DEBUG] exifread: PNG found chunk IHDR
+2025-10-02 15:46:37,761 [DEBUG] exifread: PNG found chunk sRGB
+2025-10-02 15:46:37,762 [DEBUG] exifread: PNG found chunk gAMA
+2025-10-02 15:46:37,763 [DEBUG] exifread: PNG found chunk pHYs
+2025-10-02 15:46:37,765 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,766 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,767 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,768 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,769 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,770 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,770 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,770 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,772 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,773 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,773 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,774 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:37,774 [DEBUG] exifread: PNG found chunk IEND
+2025-10-02 15:46:37,775 [WARNING] exifread: PNG file does not have exif data.
+2025-10-02 15:46:37,775 [INFO] root: Успешно извлечены EXIF-данные (exifread) из tests/images/test1\image1.png
+2025-10-02 15:46:37,965 [DEBUG] pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_18gjf0sp_input.PNG', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_18gjf0sp', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--psm', '6', '--oem', '3']
+2025-10-02 15:46:38,703 [WARNING] root: Текст на изображении tests/images/test1\image1.png не найден (tesseract)
+2025-10-02 15:46:38,704 [WARNING] root: Нет метаданных exif или ocr_data в файле tests/images/test1\image1.png
+2025-10-02 15:46:38,705 [INFO] root: Начало обработки изображения: tests/images/test1\image3.png
+2025-10-02 15:46:38,705 [INFO] root: Файл нужного типа tests/images/test1\image3.png
+2025-10-02 15:46:38,729 [DEBUG] exifread: PNG format recognized in data[0:8]=89504e470d0a1a0a
+2025-10-02 15:46:38,730 [DEBUG] exifread: PNG found chunk IHDR
+2025-10-02 15:46:38,731 [DEBUG] exifread: PNG found chunk sRGB
+2025-10-02 15:46:38,731 [DEBUG] exifread: PNG found chunk gAMA
+2025-10-02 15:46:38,731 [DEBUG] exifread: PNG found chunk pHYs
+2025-10-02 15:46:38,732 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,733 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,735 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,737 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,737 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,738 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,739 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,739 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,741 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,741 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:38,741 [DEBUG] exifread: PNG found chunk IEND
+2025-10-02 15:46:38,742 [WARNING] exifread: PNG file does not have exif data.
+2025-10-02 15:46:38,742 [INFO] root: Успешно извлечены EXIF-данные (exifread) из tests/images/test1\image3.png
+2025-10-02 15:46:38,782 [DEBUG] pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_eayu24h1_input.PNG', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_eayu24h1', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--psm', '6', '--oem', '3']
+2025-10-02 15:46:39,229 [INFO] root: Текст на изображении tests/images/test1\image3.png найден (tesseract)
+2025-10-02 15:46:39,231 [INFO] root: Начало сохранения файла: tests/images/test1\image3.png
+2025-10-02 15:46:39,232 [INFO] root: Данные сохранены (exif) tests/images/test1\image3.png
+2025-10-02 15:46:39,233 [INFO] root: Данные сохранены (ocr) tests/images/test1\image3.png
+2025-10-02 15:46:39,235 [INFO] root: Конец сохранения файла: tests/images/test1\image3.png
+2025-10-02 15:46:39,278 [INFO] root: Начало обработки изображения: tests/images/test1\image6.png
+2025-10-02 15:46:39,279 [INFO] root: Файл нужного типа tests/images/test1\image6.png
+2025-10-02 15:46:39,298 [DEBUG] exifread: PNG format recognized in data[0:8]=89504e470d0a1a0a
+2025-10-02 15:46:39,298 [DEBUG] exifread: PNG found chunk IHDR
+2025-10-02 15:46:39,298 [DEBUG] exifread: PNG found chunk sRGB
+2025-10-02 15:46:39,299 [DEBUG] exifread: PNG found chunk gAMA
+2025-10-02 15:46:39,299 [DEBUG] exifread: PNG found chunk pHYs
+2025-10-02 15:46:39,300 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,300 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,300 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,301 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,302 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,303 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,303 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,304 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,304 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,304 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,305 [DEBUG] exifread: PNG found chunk IEND
+2025-10-02 15:46:39,305 [WARNING] exifread: PNG file does not have exif data.
+2025-10-02 15:46:39,305 [INFO] root: Успешно извлечены EXIF-данные (exifread) из tests/images/test1\image6.png
+2025-10-02 15:46:39,353 [DEBUG] pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_s41f24ee_input.PNG', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_s41f24ee', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--psm', '6', '--oem', '3']
+2025-10-02 15:46:39,821 [INFO] root: Текст на изображении tests/images/test1\image6.png найден (tesseract)
+2025-10-02 15:46:39,822 [INFO] root: Начало сохранения файла: tests/images/test1\image6.png
+2025-10-02 15:46:39,823 [INFO] root: Данные сохранены (exif) tests/images/test1\image6.png
+2025-10-02 15:46:39,824 [INFO] root: Данные сохранены (ocr) tests/images/test1\image6.png
+2025-10-02 15:46:39,826 [INFO] root: Конец сохранения файла: tests/images/test1\image6.png
+2025-10-02 15:46:39,838 [INFO] root: Обработано файлов: 3/3
+2025-10-02 15:46:39,839 [INFO] root: Начало обработки папки: tests/images/test2
+2025-10-02 15:46:39,840 [INFO] root: Начало обработки изображения: tests/images/test2\image2.png
+2025-10-02 15:46:39,840 [INFO] root: Файл нужного типа tests/images/test2\image2.png
+2025-10-02 15:46:39,868 [DEBUG] exifread: PNG format recognized in data[0:8]=89504e470d0a1a0a
+2025-10-02 15:46:39,869 [DEBUG] exifread: PNG found chunk IHDR
+2025-10-02 15:46:39,870 [DEBUG] exifread: PNG found chunk sRGB
+2025-10-02 15:46:39,871 [DEBUG] exifread: PNG found chunk gAMA
+2025-10-02 15:46:39,871 [DEBUG] exifread: PNG found chunk pHYs
+2025-10-02 15:46:39,872 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,874 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,875 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,877 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,878 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,878 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,879 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,880 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,880 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,880 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:39,881 [DEBUG] exifread: PNG found chunk IEND
+2025-10-02 15:46:39,881 [WARNING] exifread: PNG file does not have exif data.
+2025-10-02 15:46:39,881 [INFO] root: Успешно извлечены EXIF-данные (exifread) из tests/images/test2\image2.png
+2025-10-02 15:46:39,921 [DEBUG] pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_h30m2bww_input.PNG', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_h30m2bww', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--psm', '6', '--oem', '3']
+2025-10-02 15:46:40,383 [INFO] root: Текст на изображении tests/images/test2\image2.png найден (tesseract)
+2025-10-02 15:46:40,384 [INFO] root: Начало сохранения файла: tests/images/test2\image2.png
+2025-10-02 15:46:40,386 [INFO] root: Данные сохранены (exif) tests/images/test2\image2.png
+2025-10-02 15:46:40,386 [INFO] root: Данные сохранены (ocr) tests/images/test2\image2.png
+2025-10-02 15:46:40,388 [INFO] root: Конец сохранения файла: tests/images/test2\image2.png
+2025-10-02 15:46:40,398 [INFO] root: Начало обработки изображения: tests/images/test2\image3.png
+2025-10-02 15:46:40,399 [INFO] root: Файл нужного типа tests/images/test2\image3.png
+2025-10-02 15:46:40,428 [DEBUG] exifread: PNG format recognized in data[0:8]=89504e470d0a1a0a
+2025-10-02 15:46:40,428 [DEBUG] exifread: PNG found chunk IHDR
+2025-10-02 15:46:40,429 [DEBUG] exifread: PNG found chunk sRGB
+2025-10-02 15:46:40,431 [DEBUG] exifread: PNG found chunk gAMA
+2025-10-02 15:46:40,431 [DEBUG] exifread: PNG found chunk pHYs
+2025-10-02 15:46:40,432 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,433 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,435 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,436 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,437 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,437 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,438 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,438 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,439 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,439 [DEBUG] exifread: PNG found chunk IEND
+2025-10-02 15:46:40,440 [WARNING] exifread: PNG file does not have exif data.
+2025-10-02 15:46:40,441 [INFO] root: Успешно извлечены EXIF-данные (exifread) из tests/images/test2\image3.png
+2025-10-02 15:46:40,491 [DEBUG] pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_t002td9g_input.PNG', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_t002td9g', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--psm', '6', '--oem', '3']
+2025-10-02 15:46:40,889 [WARNING] root: Текст на изображении tests/images/test2\image3.png не найден (tesseract)
+2025-10-02 15:46:40,890 [WARNING] root: Нет метаданных exif или ocr_data в файле tests/images/test2\image3.png
+2025-10-02 15:46:40,890 [INFO] root: Начало обработки изображения: tests/images/test2\image4.png
+2025-10-02 15:46:40,891 [INFO] root: Файл нужного типа tests/images/test2\image4.png
+2025-10-02 15:46:40,916 [DEBUG] exifread: PNG format recognized in data[0:8]=89504e470d0a1a0a
+2025-10-02 15:46:40,916 [DEBUG] exifread: PNG found chunk IHDR
+2025-10-02 15:46:40,917 [DEBUG] exifread: PNG found chunk sRGB
+2025-10-02 15:46:40,917 [DEBUG] exifread: PNG found chunk gAMA
+2025-10-02 15:46:40,918 [DEBUG] exifread: PNG found chunk pHYs
+2025-10-02 15:46:40,918 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,920 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,921 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,922 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,923 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,923 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,924 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,925 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,925 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,925 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:40,926 [DEBUG] exifread: PNG found chunk IEND
+2025-10-02 15:46:40,927 [WARNING] exifread: PNG file does not have exif data.
+2025-10-02 15:46:40,927 [INFO] root: Успешно извлечены EXIF-данные (exifread) из tests/images/test2\image4.png
+2025-10-02 15:46:40,970 [DEBUG] pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_5wy7qief_input.PNG', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_5wy7qief', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--psm', '6', '--oem', '3']
+2025-10-02 15:46:41,427 [INFO] root: Текст на изображении tests/images/test2\image4.png найден (tesseract)
+2025-10-02 15:46:41,429 [INFO] root: Начало сохранения файла: tests/images/test2\image4.png
+2025-10-02 15:46:41,431 [INFO] root: Данные сохранены (exif) tests/images/test2\image4.png
+2025-10-02 15:46:41,431 [INFO] root: Данные сохранены (ocr) tests/images/test2\image4.png
+2025-10-02 15:46:41,433 [INFO] root: Конец сохранения файла: tests/images/test2\image4.png
+2025-10-02 15:46:41,442 [INFO] root: Начало обработки изображения: tests/images/test2\image5.png
+2025-10-02 15:46:41,442 [INFO] root: Файл нужного типа tests/images/test2\image5.png
+2025-10-02 15:46:41,483 [DEBUG] exifread: PNG format recognized in data[0:8]=89504e470d0a1a0a
+2025-10-02 15:46:41,483 [DEBUG] exifread: PNG found chunk IHDR
+2025-10-02 15:46:41,484 [DEBUG] exifread: PNG found chunk sRGB
+2025-10-02 15:46:41,484 [DEBUG] exifread: PNG found chunk gAMA
+2025-10-02 15:46:41,484 [DEBUG] exifread: PNG found chunk pHYs
+2025-10-02 15:46:41,485 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,492 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,492 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,493 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,494 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,494 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,495 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,495 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,495 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,495 [DEBUG] exifread: PNG found chunk IDAT
+2025-10-02 15:46:41,496 [DEBUG] exifread: PNG found chunk IEND
+2025-10-02 15:46:41,497 [WARNING] exifread: PNG file does not have exif data.
+2025-10-02 15:46:41,497 [INFO] root: Успешно извлечены EXIF-данные (exifread) из tests/images/test2\image5.png
+2025-10-02 15:46:41,533 [DEBUG] pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_okdksclm_input.PNG', 'C:\\Users\\1C98~1\\AppData\\Local\\Temp\\tess_okdksclm', '-l', 'eng', '-c', 'tessedit_create_tsv=1', '--psm', '6', '--oem', '3']
+2025-10-02 15:46:42,204 [INFO] root: Текст на изображении tests/images/test2\image5.png найден (tesseract)
+2025-10-02 15:46:42,205 [INFO] root: Начало сохранения файла: tests/images/test2\image5.png
+2025-10-02 15:46:42,214 [INFO] root: Данные сохранены (exif) tests/images/test2\image5.png
+2025-10-02 15:46:42,215 [INFO] root: Данные сохранены (ocr) tests/images/test2\image5.png
+2025-10-02 15:46:42,216 [INFO] root: Конец сохранения файла: tests/images/test2\image5.png
+2025-10-02 15:46:42,228 [INFO] root: Обработано файлов: 4/4
+2025-10-02 15:46:42,231 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:42] "POST /api/import HTTP/1.1" 200 -
+2025-10-02 15:46:48,147 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:48] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:46:48,283 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:48] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:46:48,584 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:48] "OPTIONS /api/load-excel HTTP/1.1" 200 -
+2025-10-02 15:46:48,613 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:46:48] "POST /api/load-excel HTTP/1.1" 200 -
+2025-10-02 15:47:02,159 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:02] "OPTIONS /api/verification HTTP/1.1" 200 -
+2025-10-02 15:47:02,488 [INFO] root: Всего строк в таблице Images: 2
+2025-10-02 15:47:02,490 [INFO] root: Обработка батча: offset=0, limit=1000
+2025-10-02 15:47:02,493 [INFO] root: Получено строк в батче: 2
+2025-10-02 15:47:02,498 [INFO] root: Всего обработано записей: 14
+2025-10-02 15:47:02,573 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:02] "POST /api/verification HTTP/1.1" 200 -
+2025-10-02 15:47:06,835 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables HTTP/1.1" 200 -
+2025-10-02 15:47:06,844 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables HTTP/1.1" 200 -
+2025-10-02 15:47:06,858 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-02 15:47:06,867 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Block/schema HTTP/1.1" 200 -
+2025-10-02 15:47:06,870 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-02 15:47:06,878 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/TableComments/columns?table_name=Block HTTP/1.1" 200 -
+2025-10-02 15:47:06,880 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-02 15:47:06,891 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Topic HTTP/1.1" 200 -
+2025-10-02 15:47:06,892 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-02 15:47:06,906 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-02 15:47:06,906 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Resin HTTP/1.1" 200 -
+2025-10-02 15:47:06,918 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-02 15:47:06,920 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Fixative HTTP/1.1" 200 -
+2025-10-02 15:47:06,935 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:47:06,936 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "OPTIONS /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:47:06,946 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "GET /api/tables/Laboratory HTTP/1.1" 200 -
+2025-10-02 15:47:06,948 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:47:06,951 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:06] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:47:11,213 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "GET /api/tables HTTP/1.1" 200 -
+2025-10-02 15:47:11,227 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "GET /api/tables HTTP/1.1" 200 -
+2025-10-02 15:47:11,231 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "GET /api/tables/Fixative/schema HTTP/1.1" 200 -
+2025-10-02 15:47:11,243 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "GET /api/tables/TableComments/columns?table_name=Fixative HTTP/1.1" 200 -
+2025-10-02 15:47:11,243 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "GET /api/tables/Fixative/schema HTTP/1.1" 200 -
+2025-10-02 15:47:11,257 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:47:11,260 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "POST /api/tables/search HTTP/1.1" 200 -
+2025-10-02 15:47:11,261 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:11] "GET /api/tables/TableComments/columns?table_name=Fixative HTTP/1.1" 200 -
+2025-10-02 15:47:13,800 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:13] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:47:14,059 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:14] "GET /api/get-excel-path HTTP/1.1" 200 -
+2025-10-02 15:47:14,119 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:14] "OPTIONS /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:47:14,120 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:14] "OPTIONS /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:47:14,374 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:14] "POST /api/check-excel-file HTTP/1.1" 200 -
+2025-10-02 15:47:14,435 [INFO] werkzeug: 127.0.0.1 - - [02/Oct/2025 15:47:14] "POST /api/check-excel-file HTTP/1.1" 200 -

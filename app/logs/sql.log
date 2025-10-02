@@ -43540,3 +43540,28 @@ FROM "Images"
 2025-10-02 15:36:09,098 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E0915D0> being returned to pool
 2025-10-02 15:36:09,098 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E0915D0> rollback-on-return
 2025-10-02 15:36:09,099 - sqlalchemy - INFO - Данные сохранены в SQLite: C:\Users\Вероника\pr\ui\database\system.sqlite
+2025-10-02 15:41:43,993 - sqlalchemy.pool.impl.QueuePool - DEBUG - Created new connection <sqlite3.Connection object at 0x000001BC2E2FDF30>
+2025-10-02 15:41:43,994 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E2FDF30> checked out from pool
+2025-10-02 15:41:43,994 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2025-10-02 15:41:43,995 - sqlalchemy.engine.Engine - INFO - COMMIT
+2025-10-02 15:41:43,995 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E2FDF30> being returned to pool
+2025-10-02 15:41:43,995 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E2FDF30> rollback-on-return
+2025-10-02 15:41:43,995 - sqlalchemy - INFO - Структура БД успешно инициализирована
+2025-10-02 15:41:43,996 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E2FDF30> checked out from pool
+2025-10-02 15:41:43,996 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2025-10-02 15:41:43,997 - sqlalchemy.engine.Engine - INFO - SELECT COUNT(*) FROM Images
+2025-10-02 15:41:43,997 - sqlalchemy.engine.Engine - INFO - [generated in 0.00030s] ()
+2025-10-02 15:41:44,001 - sqlalchemy.engine.Engine - DEBUG - Col ('COUNT(*)',)
+2025-10-02 15:41:44,001 - sqlalchemy.engine.Engine - DEBUG - Row (2,)
+2025-10-02 15:41:44,005 - sqlalchemy.engine.Engine - INFO - 
+                SELECT * 
+                FROM Images 
+                LIMIT 1000 OFFSET 0
+            
+2025-10-02 15:41:44,005 - sqlalchemy.engine.Engine - INFO - [generated in 0.00026s] ()
+2025-10-02 15:41:44,005 - sqlalchemy.engine.Engine - DEBUG - Col ('id', 'id_block', 'path', 'id_worker', 'describe', 'indicator_defect', 'create_date')
+2025-10-02 15:41:44,006 - sqlalchemy.engine.Engine - DEBUG - Row (1, 1988, 'C:\\images\\image1', 1, 'Описание №1', 'Присутствует на снимке …', '2025-06-30')
+2025-10-02 15:41:44,006 - sqlalchemy.engine.Engine - DEBUG - Row (2, 1908, 'C:\\images\\image2', 2, 'Описание №2', 'Отсутствует', '2025-07-01')
+2025-10-02 15:41:44,010 - sqlalchemy.engine.Engine - INFO - COMMIT
+2025-10-02 15:41:44,010 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E2FDF30> being returned to pool
+2025-10-02 15:41:44,010 - sqlalchemy.pool.impl.QueuePool - DEBUG - Connection <sqlite3.Connection object at 0x000001BC2E2FDF30> rollback-on-return

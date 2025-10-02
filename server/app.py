@@ -710,7 +710,7 @@ def import_from_excel():
     if config.has_section('excel') and config.has_option('excel', 'excel_name'):
         excel_path = config.get('excel', 'excel_name')
     else:
-        excel_path = '../tests/excel_file/DataFile4.xlsm'
+        excel_path = 'tests/excel_file/DataFile.xlsm'
 
     print(excel_path)
 
