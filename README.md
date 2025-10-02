@@ -20,11 +20,11 @@ python -m venv venv
 ```
 
 ### Активация виртуального окружения
-# Windows:
+#### Windows:
 ```bash
 venv\Scripts\activate
 ```
-# Linux/MacOS:
+#### Linux/MacOS:
 ```bash
 source venv/bin/activate
 ```
