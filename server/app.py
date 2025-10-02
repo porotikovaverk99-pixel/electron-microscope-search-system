@@ -777,7 +777,7 @@ def update_config_excel_path(new_path):
         config = configparser.ConfigParser()
         # Сохраняем оригинальные регистры ключей
         config.optionxform = str
-        config.read('../app/config.ini')
+        config.read('app/config.ini')
 
         # Убедимся, что секция excel существует
         if not config.has_section('excel'):
@@ -787,7 +787,7 @@ def update_config_excel_path(new_path):
         config.set('excel', 'excel_name', new_path)
 
         # Сохраняем конфиг
-        with open('../app/config.ini', 'w') as configfile:
+        with open('app/config.ini', 'w') as configfile:
             config.write(configfile)
 
         return True
@@ -831,7 +831,7 @@ def fix_path_encoding(file_path):
 def get_excel_path():
     try:
         config = configparser.ConfigParser()
-        config.read('../app/config.ini')
+        config.read('app/config.ini')
 
         # Получаем текущий путь, если секция существует
         if config.has_section('excel') and config.has_option('excel', 'excel_name'):
@@ -894,7 +894,7 @@ def check_excel_file():
 
         if not excel_path:
             config = configparser.ConfigParser()
-            config.read('../app/config.ini')
+            config.read('app/config.ini')
             excel_path = config.get('excel', 'excel_name', '')
 
         fixed_path = fix_path_encoding(excel_path)
@@ -927,7 +927,7 @@ def load_excel():
         if not excel_path:
             # Если путь не передан, берем из конфига
             config = configparser.ConfigParser()
-            config.read('../app/config.ini')
+            config.read('app/config.ini')
             excel_path = config.get('excel', 'excel_name', '')
 
         # Исправляем кодировку пути
@@ -965,7 +965,7 @@ def save_excel():
 
         # Получаем путь из конфига
         config = configparser.ConfigParser()
-        config.read('../app/config.ini')
+        config.read('app/config.ini')
         excel_path = config.get('excel', 'excel_name')
 
         # Исправляем кодировку
